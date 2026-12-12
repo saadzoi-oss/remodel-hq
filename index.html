@@ -155,3 +155,104 @@ document.addEventListener('input',ev=>{if(!loggedIn)return;let t=ev.target,d=t.d
 document.addEventListener('submit',ev=>{if(!loggedIn)return;if(ev.target.id==='newBid'){ev.preventDefault();let f=new FormData(ev.target);addQuote({vendor:f.get('vendor').trim(),project:f.get('project'),amount:f.get('amount')===''?'':num(f.get('amount')),notes:f.get('notes')})}if(ev.target.id==='newTask'){ev.preventDefault();let f=new FormData(ev.target);S.customTasks.push({id:'u'+Date.now(),text:f.get('text').trim(),group:f.get('group'),page:null,target:''});filters.tasks='All';taskMode='Open';save();render()}});
 $('importFile').addEventListener('change',async ev=>{if(!loggedIn)return;let file=ev.target.files[0];if(!file)return;try{let v=JSON.parse(await file.text());if(v.v!==1||!v.done||!v.budget||!Array.isArray(v.bids)||!Array.isArray(v.customTasks))throw Error('Not a valid backup');if(confirm('Replace the current cloud working state with this backup on next sync?')){S={...base(),...v};save();render();indicator('Backup loaded - waiting for sync')}}catch(e){alert('Could not restore this backup. Check that it is an Remodel HQ JSON export.')}ev.target.value=''});loginView();
 </script></body></html>
+</script>
+
+<script>
+(() => {
+  const storageKey = 'remodel-hq-remembered:' +
+    location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+
+  function forgetDevice() {
+    try {
+      localStorage.removeItem(storageKey);
+    } catch (err) {}
+  }
+
+  function addRememberOption() {
+    const form = document.getElementById('loginForm');
+
+    if (!form || document.getElementById('rememberDevice')) return;
+
+    const label = document.createElement('label');
+    label.style.cssText = 'display:flex;gap:8px;align-items:center;margin:16px 0';
+
+    label.innerHTML = `
+      <input type="checkbox" id="rememberDevice">
+      Remember this device
+    `;
+
+    form.querySelector('button').before(label);
+
+    if (form.nextElementSibling) {
+      form.nextElementSibling.textContent =
+        'Remember your connection on trusted personal devices only.';
+    }
+  }
+
+  const originalLogin = loginView;
+
+  loginView = function(...args) {
+    originalLogin(...args);
+    addRememberOption();
+  };
+
+  const originalConnect = connect;
+
+  connect = async function(form) {
+    const url = form.querySelector('#apiEndpoint').value.trim();
+    const key = form.querySelector('#accessKey').value.trim();
+    const remember = form.querySelector('#rememberDevice')?.checked;
+
+    await originalConnect(form);
+
+    if (loggedIn) {
+      if (remember) {
+        try {
+          localStorage.setItem(
+            storageKey,
+            JSON.stringify({url, key})
+          );
+        } catch (err) {
+          alert('Connected, but browser storage is unavailable.');
+        }
+      } else {
+        forgetDevice();
+      }
+    }
+  };
+
+  const originalSignOut = signOut;
+
+  signOut = function(...args) {
+    originalSignOut(...args);
+    if (!loggedIn) forgetDevice();
+  };
+
+  addRememberOption();
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(storageKey) || 'null'
+    );
+
+    if (
+      saved &&
+      isEndpoint(saved.url) &&
+      typeof saved.key === 'string' &&
+      saved.key.length >= 32 &&
+      (!getEndpoint() || getEndpoint() === saved.url)
+    ) {
+      const form = document.getElementById('loginForm');
+
+      form.querySelector('#apiEndpoint').value = saved.url;
+      form.querySelector('#accessKey').value = saved.key;
+      form.querySelector('#rememberDevice').checked = true;
+
+      connect(form);
+    }
+  } catch (err) {}
+})();
+</script>
+
+</body>
+</html>
