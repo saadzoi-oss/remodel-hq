@@ -1,258 +1,871 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#173d37"><title>Remodel HQ</title><style>
-:root{--bg:#f4f6f3;--paper:#fff;--ink:#19332e;--muted:#65736d;--line:#dce4df;--accent:#236d59;--soft:#e7f2eb;--gold:#f3e8d5;--red:#963d31;--shadow:0 3px 15px #183d3510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.45;font-size:15px}button,input,select,textarea{font:inherit;color:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:#236d59;text-decoration:underline;text-underline-offset:3px}header{background:#173d37;color:white;padding:24px max(18px,calc((100% - 1160px)/2)) 18px}header .eyebrow{font-size:11px;letter-spacing:2px;color:#c5d8cf;text-transform:uppercase;font-weight:700}h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.9px}header p{color:#d5e6dd;font-size:13px;margin:0}nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:9px max(12px,calc((100% - 1160px)/2));box-shadow:var(--shadow)}nav button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:11px 14px;white-space:nowrap;font-weight:650;font-size:13px}nav button.active{background:var(--soft);color:#1c5141}main{max-width:1160px;margin:auto;padding:20px 16px 60px}h2{font-size:23px;letter-spacing:-.5px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:12px}.sub{color:var(--muted);margin:0 0 18px}.panel,.metric,.item,.contact,.quote{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow)}.panel{margin:12px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric .value{font-weight:750;font-size:27px;letter-spacing:-.8px;margin:5px 0}.metric .label{font-size:12px;color:var(--muted)}.metric .hint{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.pill{display:inline-block;border-radius:999px;background:#e9efeb;font-size:11px;font-weight:700;color:#4b665b;padding:4px 8px}.warning{background:#fff9eb;border:1px solid #e8d9b8;border-radius:10px;padding:12px;margin:12px 0;color:#6e542a;font-size:13px}.primary,.secondary{border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:13px;font-weight:650;background:#fff;text-decoration:none;display:inline-block}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#1b5546}.secondary:hover{background:#f3f6f3}.danger{color:var(--red)}.filters{display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap}input,textarea,select{border:1px solid #cddbd2;border-radius:8px;background:#fff;padding:10px;min-height:42px;max-width:100%;font-size:16px}input[type=checkbox]{width:21px;height:21px;min-height:0;flex-shrink:0;accent-color:var(--accent)}input[type=number]{width:100%;min-width:80px}input[type=search]{flex:1;min-width:150px}textarea{width:100%;resize:vertical;min-height:64px}label.field{display:grid;gap:4px;color:var(--muted);font-size:12px;min-width:0}.field input,.field select{width:100%}.task{display:flex;align-items:flex-start;gap:10px}.task label{cursor:pointer;flex:1}.task.done label>span{text-decoration:line-through;color:var(--muted)}.progress{height:7px;background:#e5ebe6;border-radius:9px;overflow:hidden;margin:9px 0}.progress>span{display:block;background:#419276;height:100%;border-radius:9px}.sectionTitle{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#667a70;margin:18px 0 7px;font-weight:700}.tablewrap{overflow:auto;max-width:100%;border-radius:8px;border:1px solid var(--line);margin:10px 0}table{width:100%;border-collapse:collapse;background:white;font-size:13px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#ebf1ec;font-size:11px;text-transform:uppercase;letter-spacing:.3px}tr:last-child td{border-bottom:0}.budgetrow{display:grid;grid-template-columns:1.45fr repeat(3,minmax(95px,1fr));gap:9px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.budgetrow:last-child{border-bottom:0}.budgetrow .field{font-size:11px}.budgetrow input{font-size:15px}.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}.photo{width:100%;border-radius:12px;display:block;object-fit:contain}.contact h3,.quote h3{overflow-wrap:anywhere}.contact p,.item p{font-size:13px;overflow-wrap:anywhere}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.details summary{cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}.details summary:after{content:'+';font-size:20px;color:var(--accent)}.details[open] summary:after{content:'−'}.details[open] summary{margin-bottom:12px}.details .text{font-size:14px;white-space:pre-line}.details td{white-space:pre-line;min-width:100px}.callout{border-left:3px solid #5c9c84;padding-left:12px;margin:12px 0}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}.hero .photo{aspect-ratio:16/9;object-fit:cover}.projectbutton{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:10px;padding:13px;cursor:pointer}.projectbutton:hover{border-color:#6da48f}.footer{margin-top:24px;color:var(--muted);font-size:11px}.hide{display:none!important}.checkcount{color:var(--muted);font-size:12px}.linkline{font-size:12px;display:flex;flex-wrap:wrap;gap:9px;margin:6px 0}.noteblock{margin-top:9px}.private{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#86622f;font-weight:700}.stickytitle{margin-bottom:12px}.right{text-align:right}.quotegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.formrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.saved{font-size:12px;color:#cfebd9;margin-left:auto;white-space:nowrap}.smalltext{font-size:12px}.over{color:#963d31}.imagecap{font-size:12px;color:var(--muted);margin:6px 0 14px}.rowcheck{display:flex;align-items:center;gap:7px}.statusbar{display:flex;gap:6px;align-items:center;margin-top:8px}.statusbar input{min-height:0}.pill.green{background:#dceee2;color:#276344}
-@media(max-width:720px){header{padding:18px 16px 15px}h1{font-size:26px}main{padding:15px 12px 40px}nav{padding:7px 8px}nav button{padding:10px 12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric .value{font-size:25px}.grid,.grid3,.hero{grid-template-columns:1fr}.hero{gap:12px}.panel,.item,.contact,.quote{padding:13px}.budgetrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.budgetrow>div:first-child{grid-column:1/-1}.budgetrow input{padding:8px;min-width:0}.formrow{grid-template-columns:1fr 1fr}.formrow label:first-child{grid-column:1/-1}.filters select{max-width:100%;flex-grow:1}.tablewrap table{font-size:12px}.tablewrap td,.tablewrap th{padding:8px}h2{font-size:21px}.saved{font-size:10px}.quotegrid{grid-template-columns:1fr 1fr}}
-@media print{nav,.actions,button,.filters,input[type=file]{display:none!important}body{background:white}main{max-width:none}.panel,.item,.contact,.quote,.metric{box-shadow:none;break-inside:avoid}header{background:white;color:#173d37}header p,header .eyebrow{color:#65736d}}
-.decisionCard h3{margin-top:8px;font-size:17px}.decisionCard p{font-size:14px}.decisionDetails{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.compact{padding:13px;margin:9px 0}.compact summary{font-weight:700;cursor:pointer;padding:4px 0}.compact[open] summary{margin-bottom:12px}.goalrow{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.goalrow .field:last-child{grid-column:1/-1}.comparebox{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border-radius:10px;padding:12px;margin:10px 0}.comparebox>div{min-width:0;overflow-wrap:anywhere}.attention{background:#f4e5c5;color:#6c4d20}.projectlinks{margin-bottom:14px}.decisionDetails .actions button,.projectlinks button{min-height:42px}.decisionDetails form{margin:8px 0}nav button{flex:1;min-width:0;text-align:center;padding:11px 7px}@media(max-width:550px){.goalrow{grid-template-columns:1fr}.goalrow .field:last-child{grid-column:auto}.comparebox{gap:9px;padding:9px}nav button{font-size:12px}.decisionCard{padding:14px}.projectlinks{gap:5px}.projectlinks button{font-size:12px;padding:8px}.compact{padding:11px}}
-</style></head><body><header><div class="between"><div class="eyebrow">Project control</div><div id="saveIndicator" class="saved" aria-live="polite">Sign in to sync</div></div><h1 id="projectTitle">Remodel HQ</h1><p id="projectSubtitle">Private project dashboard</p></header><nav aria-label="Main navigation" id="nav"></nav><main id="main"></main><input id="importFile" type="file" accept="application/json,.json" class="hide"><script src="config.js"></script><script>
-'use strict';
-let D=null,S=null,secret='',endpoint='',revision=null,dirty=false,inFlight=false,conflicted=false,serial=0,pending=null,saveTimer=null,loggedIn=false;
-const $=id=>document.getElementById(id), M=$('main');
-const tabs=[['home','Home'],['tasks','Projects'],['budget','Budget'],['research','Research'],['contacts','Contacts']];
-const base=()=>({v:1,done:{},taskNotes:{},contact:{},budget:{},purchases:{},bids:JSON.parse(JSON.stringify(D.quotes)),notes:'',customTasks:[],decisions:{},customProducts:[],captures:[],goalEdits:{}});
-let tab='home',filters={tasks:'All',contacts:'All',buy:'All'},searches={tasks:'',contacts:'',buy:'',reference:''},taskMode='Open';
-function indicator(t){$('saveIndicator').textContent=t;}
-function isEndpoint(v){return /^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec$/.test(v);}
-function getEndpoint(){try{return window.REMODEL_API_URL||localStorage.getItem('remodel-hq-endpoint')||'';}catch(e){return window.REMODEL_API_URL||'';}}
-function loginView(message=''){
- $('nav').innerHTML='';$('projectTitle').textContent='Remodel HQ';$('projectSubtitle').textContent='Private project dashboard';
- indicator('Not connected');M.innerHTML=`<div class="panel" style="max-width:520px;margin:28px auto"><h2>Connect to your project</h2><p class="sub">Your workbook and updates are loaded from your private Google workspace after sign-in.</p><form id="loginForm"><label class="field">Apps Script web app URL<input id="apiEndpoint" type="url" required placeholder="https://script.google.com/macros/s/.../exec" value="${e(getEndpoint())}"></label><label class="field" style="margin:12px 0">Project access key<input id="accessKey" type="password" required autocomplete="current-password" placeholder="Key shown during setup"></label><button class="primary" type="submit">Connect</button><p id="loginError" class="smalltext danger" role="alert">${e(message)}</p></form><p class="muted">The key is held only in this page's memory. It is not stored in GitHub or browser storage.</p></div>`;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#173d37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Remodel HQ">
+<title>Remodel HQ</title>
+<style>
+:root{--bg:#f2f4f1;--card:#fff;--ink:#17312b;--muted:#6b7a74;--line:#e3e9e5;--accent:#21695a;--soft:#e3f0ea;--warn:#9a5f14;--warnbg:#fbf0dc;--danger:#a53b2e;--ok:#2f7d55;--tabh:62px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 90px)}
+body:has(dialog[open]){overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+header{background:#173d37;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;position:sticky;top:0;z-index:30}
+.topbar{max-width:920px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a9c8bc;font-weight:700}
+h1{font-size:19px;margin:2px 0 0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:0;color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap;min-height:36px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9fb3ab}
+.sync[data-s=saved] .dot{background:#6fdc9c}
+.sync[data-s=saving] .dot,.sync[data-s=merging] .dot{background:#ffd166}
+.sync[data-s=offline] .dot,.sync[data-s=error] .dot{background:#ff8a7a}
+main{max-width:920px;margin:auto;padding:16px}
+.pagehead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px 10px}
+h2{font-size:28px;margin:0;letter-spacing:-.6px}
+h3{font-size:17px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,50,40,.06),0 4px 14px rgba(20,50,40,.05);margin:10px 0;overflow:hidden}
+.pad{padding:16px}
+.bar{height:8px;background:#dfe7e2;border-radius:9px;overflow:hidden;margin:0 2px 14px}
+.bar>span,.minibar>span{display:block;height:100%;background:var(--ok);border-radius:9px}
+.minibar{height:3px;background:#edf1ee;margin:-4px 16px 0}
+.seg{display:flex;background:#e2e8e4;border-radius:12px;padding:3px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px;font-weight:600;font-size:15px;color:var(--muted);min-height:42px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.search{width:100%;border:0;background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;margin:0 0 6px;box-shadow:inset 0 0 0 1px var(--line);min-height:46px;-webkit-appearance:none;appearance:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding:0}
+.chip{position:relative;flex:none;border:0;background:#fff;box-shadow:inset 0 0 0 1px #d9e1dc;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.chip.on,.chip:has(input:checked){background:var(--accent);color:#fff;box-shadow:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip .n{opacity:.7;font-weight:500}
+.grouphead{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:16px;text-align:left;min-height:58px}
+.gname{flex:1;font-weight:700;font-size:17px}
+.gcount{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+[aria-expanded=true] .chev{transform:rotate(45deg)}
+.grouptitle{padding:14px 16px 4px;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.rows{padding:2px 0}
+.row{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);min-height:56px}
+.rows>.row:first-child{border-top:0}
+button.row{width:100%;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;padding:10px 16px;gap:8px}
+.rows>button.row:first-child{border-top:0}
+.check{flex:none;width:56px;height:56px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.check::before{content:'';width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #b4c3bb;transition:background .12s}
+.done .check::before{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:none}
+.rowmain{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:10px 16px 10px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px}
+button.row .rowmain{padding:0;min-height:0}
+.rtext{font-size:16px}
+.done .rtext{color:var(--muted);text-decoration:line-through}
+.rnote{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.pill{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#edf1ee;color:#4d6359;white-space:nowrap}
+.pill.good{background:#dcefe3;color:#24603f}
+.pill.mid{background:#e3ecf7;color:#2d5687}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:#f6e3e0;color:var(--danger)}
+.person{display:flex;align-items:stretch;margin:0}
+.cardmain{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.call{flex:none;width:62px;display:grid;place-items:center;border-left:1px solid var(--line);color:var(--accent)}
+.call svg{width:23px;height:23px}
+.cards{display:grid;gap:10px;margin:10px 0}
+.empty{color:var(--muted);text-align:center;padding:26px 16px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;font-weight:650;font-size:16px;background:#e8eeea;color:var(--ink);min-height:48px;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.danger{background:transparent;color:var(--danger)}
+.btn.big{width:100%;margin-top:6px}
+.btn.small{min-height:38px;padding:8px 12px;font-size:14px}
+.field{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0}
+.field input,.field select,.field textarea,textarea.plain{width:100%;border:0;border-radius:12px;background:#f3f6f4;padding:12px 14px;font-size:16px;font-weight:400;color:var(--ink);min-height:48px;box-shadow:inset 0 0 0 1px var(--line);-webkit-appearance:none;appearance:none}
+.field textarea,textarea.plain{resize:vertical;line-height:1.45}
+.label{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.callout{background:var(--warnbg);border-radius:12px;padding:12px 14px;margin:14px 0}
+.callout p{margin:6px 0 10px}
+.callout textarea{background:#fff}
+.detail{white-space:pre-line;font-size:15px;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+details.more{border-top:1px solid var(--line);padding:12px 0}
+details.more summary{font-weight:600;color:var(--accent);cursor:pointer;min-height:30px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more p{white-space:pre-line;margin:8px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:190px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#8a9893;min-height:var(--tabh)}
+.tabs svg{width:25px;height:25px}
+.tabs button.on{color:var(--accent)}
+.fab{position:fixed;right:max(18px,calc((100% - 920px)/2 + 18px));bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 16px);width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:34px;font-weight:300;line-height:1;box-shadow:0 6px 18px rgba(23,61,55,.35);z-index:35;display:grid;place-items:center;padding:0 0 4px}
+dialog{border:0;padding:0;width:100%;max-width:640px;margin:auto auto 0;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.18);overflow:hidden}
+dialog::backdrop{background:rgba(15,30,25,.42)}
+.sheetbody{padding:6px 20px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;max-height:92vh;max-height:92dvh;-webkit-overflow-scrolling:touch}
+.grab{width:40px;height:5px;border-radius:3px;background:#d5ddd8;margin:4px auto 6px}
+.sheethead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:-6px;background:#fff;padding:8px 0;z-index:2}
+.sheethead h3{margin:6px 0 0;font-size:20px;letter-spacing:-.3px}
+.x{flex:none;border:0;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:8px 16px;min-height:40px}
+.login{max-width:440px;margin:32px auto;padding:22px}
+.error{color:var(--danger);font-size:14px;min-height:20px;margin:10px 0 0}
+.remember{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0 14px}
+.remember input{width:22px;height:22px;accent-color:var(--accent)}
+.hide{display:none!important}
+@media(min-width:760px){
+ h2{font-size:32px}
+ main{padding:22px}
+ .cards{grid-template-columns:1fr 1fr}
+ dialog{margin:auto;border-radius:22px;max-height:86vh}
+ .sheetbody{max-height:86vh;padding:6px 26px 26px}
+ .grab{display:none}
 }
-async function api(action,extra={}){
+</style>
+</head>
+<body>
+<header>
+ <div class="topbar">
+  <div style="min-width:0"><div class="eyebrow">Remodel HQ</div><h1 id="title">Remodel HQ</h1></div>
+  <button id="syncBtn" class="sync" type="button" data-s="off"><span class="dot"></span><span id="syncText">Not connected</span></button>
+ </div>
+</header>
+<main id="main"></main>
+<nav id="tabs" class="tabs hide" aria-label="Sections"></nav>
+<button id="fab" class="fab hide" type="button" aria-label="Add">+</button>
+<dialog id="sheet"><div class="sheetbody" id="sheetBody"></div></dialog>
+<script>
+window.REMODEL_API_URL = 'https://script.google.com/macros/s/AKfycbx0JDHzfbx-7olxUTEpiMWwsC06NnBNSdYodlHUX0RkJd1wmM-4lLXO7M1XOUv7fuli/exec';
+
+(() => {
+  'use strict';
+  const API = window.REMODEL_API_URL;
+  const store = 'remodel-hq-remembered:' + location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const rawKey = new URLSearchParams(location.hash.slice(1)).get('key');
+  const linkKey = rawKey && rawKey.length >= 32 && rawKey.length <= 256 ? rawKey : '';
+  if (linkKey) {
+    try { localStorage.removeItem(store); } catch (_) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  }
+
+  const directory = [
+    ['nw-trees', 'Natural Wonders Trees', 'Tree removal & clearing', '818-717-8787', 'https://nwtreesinc.com/contact', 'Tree removal, stump grinding, brush clearance and arborist assessment. Ask for hillside access, haul-away and an itemized removal quote.'],
+    ['gomez', 'Gomez Landscape & Tree Care', 'Tree removal & clearing', '818-718-7470', 'https://www.gomezlandscapeandtreecare.com/', 'Tree removal, arborist services and landscape construction. Ask for difficult-access work and separate stump grinding.'],
+    ['above-beyond', 'Above & Beyond Tree Service', 'Tree removal & clearing', '818-719-9826', 'https://anbtree.com/', 'Woodland Hills tree removal, brush clearing and stump removal. Request an itemized bid and disposal costs.'],
+    ['zagros', 'Zagros Construction', 'Hillside grading & retaining', '818-863-2696', 'https://www.zagrosshoring.com/', 'Local excavation, grading, site clearing and retaining walls. Ask about limited terracing and drainage, not unnecessary structural work.'],
+    ['hutchinson', 'Hutchinson Engineering', 'Hillside grading & retaining', '310-455-7151', 'https://nextdoor.com/pages/bryan-hutchinson-grading-excavation-topanga-ca/', 'Topanga grading and excavation candidate. Directory-listed contact; confirm residential hillside work and current license.'],
+    ['rr-demo', 'R & R Demo and Grading', 'Hillside grading & retaining', '805-667-8094', 'https://randrdemo.com/', 'Grading, earthwork and slope stabilization. Confirm they accept residential jobs of this size.'],
+    ['in-bloom', 'In Bloom Landscaping', 'Landscape design & installation', '818-703-7344', 'https://www.inbloomlandscapingla.com/landscape-design/woodland-hills-ca', 'Landscape design, planting, irrigation and lighting. Request low-maintenance planting and separate installation pricing.'],
+    ['discount-landscape', 'Discount Landscape', 'Landscape design & installation', '818-822-8191', 'https://discountedlandscape.net/landscaping-services/', 'Woodland Hills landscape design, planting, irrigation and hardscape. Obtain a competitive installation quote.'],
+    ['moda', 'Moda Outdoor Living', 'Landscape design & installation', '747-463-3326', 'https://modaoutdoorliving.com/locations/woodland-hills', 'Landscape, hardscape and outdoor living design-build. Request planting and irrigation pricing separately from pool or patio work.']
+  ];
+  const starter = directory.map(([id,name,group,phone,url,scope]) => ({
+    id:'landscape-v1-'+id, name, group,
+    project:group.startsWith('Landscape')?'landscape':'hill',
+    detail:name+'\n'+scope+'\nCandidate only; verify license, insurance, availability and site-specific scope.',
+    phones:[phone], links:[{url,label:id==='hutchinson'?'Directory listing':'Website'}], page:null
+  }));
+
+  const researched = [{"id":"research-v2-fix-it-quick","name":"Fix It Quick Plumbing","group":"Sewer","project":"sewer","detail":"Fix It Quick Plumbing\nTrenchless sewer repair and lining; residential service in Woodland Hills.","phones":["818-270-4978"],"links":[{"url":"https://fixitquickplumbinginc.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-red-stag","name":"Red Stag Repair","group":"Doors / windows","project":"doors","detail":"Red Stag Repair\nWindow repair alternative; confirm door hardware capabilities.","phones":[],"links":[{"url":"https://www.redstagrepair.com/window-repair-woodland-hills","label":"Website / contact"}],"page":null},{"id":"research-v2-gate-masters","name":"Gate & Garage Masters","group":"Garage door","project":"doors","detail":"Gate & Garage Masters\nLocal opener, garage door and gate service.","phones":["818-919-8851"],"links":[{"url":"https://gateandgaragemasters.com/contact-us","label":"Website / contact"}],"page":null},{"id":"research-v2-poolsafe","name":"Poolsafe","group":"Pool safety cover","project":"pool","detail":"Poolsafe\nPool safety cover specialist.","phones":["818-462-8777"],"links":[{"url":"https://poolsafe.com/contact/","label":"Website / contact"}],"page":null},{"id":"research-v2-coverbiz","name":"Coverbiz","group":"Pool safety cover","project":"pool","detail":"Coverbiz\nSafety pool covers; confirm current new automatic cover installation service.","phones":["800-888-9655"],"links":[{"url":"https://www.bbb.org/us/ca/valencia/profile/pool-cover-service/coverbiz-1216-354111","label":"Website / contact"}],"page":null},{"id":"research-v2-your-way","name":"Your Way Tree Service","group":"Tree removal & clearing","project":"hill","detail":"Your Way Tree Service\nTree removal, brush clearing and difficult access; ask for haul-away and stump work.","phones":["818-882-2335"],"links":[{"url":"https://yourwaytreeserviceinc.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-arborist-crew","name":"Arborist Crew Services Inc.","group":"Tree removal & clearing","project":"hill","detail":"Arborist Crew Services Inc.\nTree service contractor; confirm exact company identity and insurance before work.","phones":["818-634-5102"],"links":[{"url":"https://www.cslb.ca.gov/1084338","label":"Website / contact"}],"page":null},{"id":"research-v2-gl","name":"G&L Design Building & Landscape","group":"Hillside preparation","project":"hill","detail":"G&L Design Building & Landscape\nResidential hillside terracing, retaining, drainage, irrigation and landscape design.","phones":["866-939-9036"],"links":[{"url":"https://gandllandscaping.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-regal","name":"Regal Landscaping & Construction","group":"Hillside preparation","project":"hill","detail":"Regal Landscaping & Construction\nLocal landscape construction, patios, grading and garden work.","phones":["818-446-5479"],"links":[{"url":"https://regallandscapingwoodlandhills.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-pearl","name":"Pearl Remodeling","group":"Steam shower","project":"shower","detail":"Pearl Remodeling\nBathroom remodeling and steam shower project references.","phones":["800-742-3585"],"links":[{"url":"https://www.pearlremodeling.com/contact-us/","label":"Website / contact"}],"page":null},{"id":"research-v2-eco","name":"Eco Design and Builders","group":"Steam shower","project":"shower","detail":"Eco Design and Builders\nBathroom design and construction, published steam shower portfolio.","phones":["818-914-9170"],"links":[{"url":"https://byecodesign.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-raa","name":"RAA Construction Group","group":"Steam shower","project":"shower","detail":"RAA Construction Group\nBathroom remodeling, bonded waterproofing, plumbing and electrical coordination.","phones":["310-868-8990"],"links":[{"url":"https://raaconstructiongroup.com/contact","label":"Website / contact"}],"page":null},{"id":"research-v2-ari","name":"Ari Structural","group":"Independent structural assessment","project":"gc","detail":"Ari Structural\nStructural inspections, investigations and residential renovation engineering.","phones":["747-998-2302"],"links":[{"url":"https://aristructural.com/services/","label":"Website / contact"}],"page":null},{"id":"research-v2-level","name":"LEVEL Engineering & Inspection","group":"Independent structural assessment","project":"gc","detail":"LEVEL Engineering & Inspection\nIndependent structural inspection and engineering; California service.","phones":["800-214-4611"],"links":[{"url":"https://levelengineering.com/ca/","label":"Website / contact"}],"page":null},{"id":"research-v2-jn","name":"JN Structural Engineering","group":"Independent structural assessment","project":"gc","detail":"JN Structural Engineering\nStructural design, residential seismic and construction consulting.","phones":["310-838-1325"],"links":[{"url":"https://www.jnstructural.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-ezavd","name":"EZ Audio Video Data Solutions","group":"Audio / low voltage","project":"audio","detail":"EZ Audio Video Data Solutions\nLocal audio/video, wiring and installation service.","phones":["818-644-2255"],"links":[{"url":"https://www.ezavd.com/index","label":"Website / contact"}],"page":null},{"id":"research-v2-apd","name":"APD Smart Homes & Wiring","group":"Audio / low voltage","project":"audio","detail":"APD Smart Homes & Wiring\nMultiroom audio, home automation and wiring.","phones":["818-984-3577"],"links":[{"url":"https://audioprodirect.com/","label":"Website / contact"}],"page":null},{"id":"research-v2-shelleys","name":"Shelley's Stereo","group":"Audio / low voltage","project":"audio","detail":"Shelley's Stereo\nSonos/Sonance, home theater and integration.","phones":["818-716-8500"],"links":[{"url":"https://htacertified.org/company/Smart-home-theater-design-installation-by-shelleys-stereo-los-angeles-ca/","label":"Website / contact"}],"page":null}];
+  const audit = {"c2-2-1":{"review":"Independent review count not established; public permit and specialist service evidence.","fit":"Advertises CIPP and city-street sewer work. Strong match for difficult lateral tie-ins.","check":"Confirm approved liner method, city authorization, permit and street restoration.","level":"Scope / permit evidence","links":[{"url":"https://sewerlinevideo.com/home/services/","label":"Company website"},{"url":"https://theopros.com/pro/ca-409564-sewer-line-video-inspection-company-inc/","label":"Permit / license evidence"},{"url":"https://www.cslb.ca.gov/409564","label":"CSLB record"}]},"c2-2-0":{"review":"Company advertises strong Yelp reviews; independent count not verified.","fit":"Existing quoted contractor; comparable pricing benchmark.","check":"Confirm permits, city connection, liner limits, warranty and current C36/C42 status.","level":"Existing bid / conditional","links":[{"url":"https://sewerpipepros.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1126184","label":"CSLB record"}]},"research-v2-fix-it-quick":{"review":"5.0 / 25 HomeAdvisor reviews.","fit":"Advertises trenchless lining and replacement; local independent price check.","check":"CSLB snapshot Nov 15: active C36, WC listed. City-street authority and appropriate classification still need proof.","level":"Review / scope evidence","links":[{"url":"https://www.homeadvisor.com/rated.fixitquickplumbinginc.156547430.html","label":"Review evidence"},{"url":"https://fixitquickplumbinginc.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1022969","label":"CSLB record"}]},"c2-7-1":{"review":"4.9 / 626 Google reviews reported by local directory.","fit":"Established local service for multiple plumbing repairs.","check":"Ask for hybrid heat-pump model, permit/rebate eligibility, PRV, gas safety and fixed repair scope.","level":"Review / scope evidence","links":[{"url":"https://localwoodlandhills.com/directory/home-services/plumbers","label":"Review evidence"}]},"c2-7-2":{"review":"4.9 / 354 Google reviews reported by local directory.","fit":"Local residential plumbing alternative.","check":"Confirm recent hybrid water heater installs and service availability.","level":"Review / scope evidence","links":[{"url":"https://localwoodlandhills.com/directory/home-services/plumbers","label":"Review evidence"}]},"c2-7-0":{"review":"5.0 / 9 HomeAdvisor reviews; small sample.","fit":"Local plumbing and water heater replacement bidder.","check":"Obtain two comparable hybrid references and itemized repair quote.","level":"Review / scope evidence","links":[{"url":"https://www.homeadvisor.com/rated.SuperDavesPlumbing.86807821.html","label":"Review evidence"}]},"c3-1-2":{"review":"4.9 / 833 combined reviews reported by Trustindex.","fit":"Heat-pump installation and rebate support; independent competitive quote.","check":"CSLB Dec 7 snapshot active B/C20 and WC listed. Verify exact AC Pro X and Trane AHRI matches, duct scope and warranty.","level":"Review / scope evidence","links":[{"url":"https://www.trustindex.io/reviews/laheatingairconditioning.com","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/952950","label":"CSLB record"}]},"c3-1-0":{"review":"Existing bidder; business identity and independent review profile not established.","fit":"Retain the existing equipment/duct proposal as a benchmark.","check":"Obtain legal business name, CSLB number, certificates, matched models and written labor warranty.","level":"Existing bid / conditional","links":[]},"c3-1-1":{"review":"4.9 / 59 Google reviews reported by TheoPros; AC Pro dealer service page.","fit":"Relevant brand and heat pump experience.","check":"Third-party listing raised a possible expired WC policy; resolve official status and actual coverage before site work or award.","level":"Conditional / insurance check","links":[{"url":"https://iglooaircond.com/woodland-hills-ca/","label":"Company website"},{"url":"https://theopros.com/pro/ca-1089105-igloo-airconditioning-and-heating-inc/","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/1089105","label":"CSLB record"}]},"c4-2-1":{"review":"5.0 / 101 reviews reported by Yahoo local directory.","fit":"Window repair specialist; repair existing sash mechanisms rather than replacement.","check":"Confirm balance springs, cables, French/pocket door service and insurance.","level":"Review / scope evidence","links":[{"url":"https://local.yahoo.com/consumer-services/home-and-garden-services/doors-and-windows/ca/los-angeles/5/","label":"Review evidence"}]},"c4-2-2":{"review":"5.0 / 7 Yahoo local directory reviews; small sample.","fit":"Window/glass repair and sash service.","check":"Confirm license as applicable, repair parts and safety glazing scope.","level":"Review / scope evidence","links":[{"url":"https://local.yahoo.com/consumer-services/home-and-garden-services/doors-and-windows/ca/chatsworth/2/","label":"Review evidence"}]},"research-v2-red-stag":{"review":"Independent review sample not established.","fit":"Advertises Woodland Hills window repair and existing window hardware restoration.","check":"Company-reported license #964664; verify identity, status and repair-only scope.","level":"Scope evidence / conditional","links":[{"url":"https://www.redstagrepair.com/window-repair-woodland-hills","label":"Company website"},{"url":"https://www.cslb.ca.gov/964664","label":"CSLB record"}]},"c4-9-1":{"review":"5.0 / 220 reviews aggregated by ExpertMarketplace; 5.0 / 197 on Trustindex snapshot.","fit":"Garage opener and door repair specialist.","check":"Listed D28 #1086888; confirm repair motor before proposing complete door.","level":"Review / scope evidence","links":[{"url":"https://expertmarketplace.com/ca/woodland-hills/garage-doors/","label":"Review evidence"},{"url":"https://www.trustindex.io/reviews/www.bnsgaragedoorandgate.com","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/1086888","label":"CSLB record"}]},"research-v2-gate-masters":{"review":"4.9 / 117 reviews reported by ExpertMarketplace. BBB not rated.","fit":"Local repair and opener specialist with nearby Woodland Hills office.","check":"BBB lists #1075927; confirm current D28, warranty and repair diagnosis.","level":"Review / scope evidence","links":[{"url":"https://expertmarketplace.com/ca/woodland-hills/garage-doors/","label":"Review evidence"},{"url":"https://www.bbb.org/us/ca/woodland-hills/profile/garage-doors/gate-garage-masters-1216-1000023677","label":"BBB profile"},{"url":"https://www.cslb.ca.gov/1075927","label":"CSLB record"}]},"c4-9-2":{"review":"4.9 / 62 Google reviews reported by Pros411.","fit":"Local garage door service and opener work.","check":"Verify license, spring inspection, battery backup and fixed opener price.","level":"Review / scope evidence","links":[{"url":"https://pros411.com/en/woodland-hills-ca/garage-door-repair","label":"Review evidence"}]},"c5-1-0":{"review":"5.0 / 219 Google reviews reported by local directory.","fit":"Local general construction candidate for targeted exterior/interior repairs.","check":"Confirm small repair package, licensed subcontractors and itemized costs.","level":"Review / scope evidence","links":[{"url":"https://losangelesbusinesses.org/city/woodland-hills/general-contractors","label":"Review evidence"}]},"c5-1-1":{"review":"5.0 / 154 Google reviews reported by local directory.","fit":"Established remodeling firm; alternative for repairs and coordination.","check":"Confirm willingness to do selective repairs without a broad remodel.","level":"Review / scope evidence","links":[{"url":"https://losangelesbusinesses.org/city/woodland-hills/general-contractors","label":"Review evidence"}]},"c5-1-2":{"review":"5.0 / 47 Google reviews reported by local directory.","fit":"Local construction candidate.","check":"Request two recent repair-first references and separate trade breakdown.","level":"Review / scope evidence","links":[{"url":"https://localairegistry.com/biz/ca/woodland-hills/house-r-us-woodland-hills-ca","label":"Review evidence"}]},"c6-2-0":{"review":"4.7 / 71 HomeAdvisor reviews.","fit":"Termite inspection and treatment; relevant wood damage repair.","check":"Verify SPCB Branch 3 registration, targeted-treatment feasibility and separate wood costs.","level":"Review / scope evidence","links":[{"url":"https://www.homeadvisor.com/rated.handytechtermitepestcontrolservices.156480505.html","label":"Review evidence"}]},"c6-2-1":{"review":"4.9 / 96 reviews reported by BestProsInTown local listing.","fit":"Local termite control including subterranean treatment.","check":"Verify exact branch, findings, registration, localized treatment and warranty.","level":"Review / scope evidence","links":[{"url":"https://www.bestprosintown.com/ca/woodland-hills/pest-control/","label":"Review evidence"}]},"c6-2-2":{"review":"4.9 / 216 Google reviews reported by directory for Lomita office, not necessarily local crew.","fit":"Termite treatment competitor.","check":"Confirm exact serving branch and registration; distinguish active infestation from old damage.","level":"Conditional / branch check","links":[{"url":"https://experts.reviews/company/treebark-termite-and-pest-control-lomita-ca/","label":"Review evidence"}]},"c6-8-3":{"review":"4.9 / 292 reviews reported by secondary Google aggregator.","fit":"Fireplace service and repair; independent inspection/repair quote.","check":"Confirm flue, gas line, chase and damper clamp scope, not cleaning only.","level":"Review / scope evidence","links":[{"url":"https://www.bestinhood.com/los-angeles/home-maintenance-and-repair/best-fireplace-services-in-los-angeles/","label":"Review evidence"}]},"c6-8-2":{"review":"5.0 / 107 reviews reported by secondary Google aggregator.","fit":"Gas fireplace service candidate with relevant repair expertise.","check":"Confirm repair of disconnected flue and gas seals, permits and testing.","level":"Review / scope evidence","links":[{"url":"https://www.bestinhood.com/los-angeles/home-maintenance-and-repair/best-fireplace-services-in-los-angeles/","label":"Review evidence"}]},"c6-8-0":{"review":"Existing inspector/bidder; independent reviews not verified.","fit":"Retain existing chimney report and price benchmark.","check":"Confirm license for actual repair scope, roof coordination and written tests.","level":"Existing bid / conditional","links":[]},"c7-8-1":{"review":"Relevant local permit history is stronger evidence than an uncertain review count.","fit":"Permit listings describe existing pool backfill/depth reduction, Baja shelf, spa and automatic-cover vault.","check":"CSLB Nov 24 snapshot active B/C53; verify field crew WC (listed class appears clerical), liability and comparable completed projects.","level":"Strong scope / permit evidence","links":[{"url":"https://contractors.fyi/contractor/smart-swim-pool-construction-inc-1089412","label":"Comparable permit records"},{"url":"https://www.cslb.ca.gov/1089412","label":"CSLB record"}]},"landscape-v1-moda":{"review":"5.0 / 153 reviews reported by BestProsInTown.","fit":"Pool, patio and landscape design-build; reviews describe pool finish and paving.","check":"CSLB Dec 11 snapshot active B/C27/C53 and WC listed; compare exact project and equipment price.","level":"Review / scope evidence","links":[{"url":"https://www.bestprosintown.com/ca/woodland-hills/moda-outdoor-living-/","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/1102152","label":"CSLB record"},{"url":"https://modaoutdoorliving.com/locations/woodland-hills","label":"Company website"}]},"c7-8-0":{"review":"Existing bidder; business identity and independent reviews not confirmed.","fit":"Retain preliminary proposal for scope and cost comparison.","check":"Get legal company name, C53, liability/WC, itemized price and depth/cover feasibility.","level":"Existing bid / conditional","links":[]},"c8-2-0":{"review":"5.0 / 18 Google reviews via Birdeye.","fit":"Dedicated cover specialist; complex installations and automatic systems.","check":"Company reports #1066159. Confirm actual geometry, ASTM F1346 compliance, vault, service access and warranty.","level":"Review / scope evidence","links":[{"url":"https://reviews.birdeye.com/westcoast-pool-covers-inc-165478546867868","label":"Review evidence"},{"url":"https://westcoastpoolcovers.com/about/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1066159","label":"CSLB record"}]},"research-v2-poolsafe":{"review":"4.8 / 60 reviews reported by Loc8NearMe.","fit":"Pool safety cover service; alternative specialist price.","check":"Verify new recessed installation capability, #1120571 and cover geometry.","level":"Review / scope evidence","links":[{"url":"https://www.loc8nearme.com/california/los-angeles/poolsafe/6686765/","label":"Review evidence"},{"url":"https://poolsafe.com/contact/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1120571","label":"CSLB record"}]},"research-v2-coverbiz":{"review":"BBB A+ business rating; independent customer review sample not established.","fit":"Directory describes safety pool cover installation, automatic and manual.","check":"Confirm current full new installation service, appropriate license and comparable new recessed project.","level":"Scope evidence / conditional","links":[{"url":"https://www.bbb.org/us/ca/valencia/profile/pool-cover-service/coverbiz-1216-354111","label":"BBB profile"},{"url":"https://bizstanding.com/p/coverbiz%2Binc-154602846","label":"Installation directory"}]},"research-v2-your-way":{"review":"5.0 / 536 reviews reported by AvoCoLab Calabasas directory; other snapshots report higher counts.","fit":"Reviews describe large tree jobs and brush clearance.","check":"Reported D49 #937069. Obtain crew insurance, property protection, access, haul-away and stump terms.","level":"Review / scope evidence","links":[{"url":"https://www.avocolab.com/local/calabasas/tree-service","label":"Review evidence"},{"url":"https://yourwaytreeserviceinc.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/937069","label":"CSLB record"}]},"landscape-v1-gomez":{"review":"4.7 / 221 reviews on Birdeye.","fit":"Established tree and landscape company, relevant to multiple removals and cleanup.","check":"Reported D49/C27 #847445; verify crew, site access, disposal and root/stump scope.","level":"Review / scope evidence","links":[{"url":"https://reviews.birdeye.com/gomez-landscape-tree-care-156236097378438","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/847445","label":"CSLB record"}]},"research-v2-arborist-crew":{"review":"4.9 / 115 reviews for similarly named Arborist Crew Services in local directory; confirm profile matches license entity.","fit":"Tree service classification reported D49; potential independent bidder.","check":"Third-party WC history flags prior inactive policy; confirm current official license and crew WC, and do not confuse with Camarillo Tree & Landscape Service.","level":"Conditional / identity and insurance","links":[{"url":"https://www.avocolab.com/local/calabasas/tree-service","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/1084338","label":"CSLB record"},{"url":"https://www.prelien.co/contractor/arborist-crew-services-inc-1084338","label":"Third-party license history"}]},"research-v2-gl":{"review":"4.9 / 57 Houzz reviews. Several reviews describe hillside transformations; some mention scheduling issues.","fit":"Strong match for limited terraces, drainage, planting and backyard design.","check":"CSLB Nov 30 snapshot active B/C27 and WC listed; obtain grading/retaining design, line-item costs and comparable references.","level":"Review / scope evidence","links":[{"url":"https://www.houzz.com/professionals/landscape-contractors/g-and-l-design-building-and-landscape-inc-pfvwus-pf~973261234","label":"Review evidence"},{"url":"https://gandllandscaping.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/893877","label":"CSLB record"}]},"research-v2-regal":{"review":"4.9 / 276 Google reviews reported by TheoPros.","fit":"Local residential landscape/hardscape construction and outdoor projects.","check":"CSLB Dec 12 snapshot active B and WC listed. Verify C27/specialty subcontractors for independent planting, grading or irrigation.","level":"Review / scope evidence","links":[{"url":"https://theopros.com/pro/ca-1082611-regal-landscaping-construction-inc/","label":"Review evidence"},{"url":"https://regallandscapingwoodlandhills.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1082611","label":"CSLB record"}]},"landscape-v1-zagros":{"review":"Independent review count not established.","fit":"Specialist excavation, shoring, concrete and grading; useful technical price check.","check":"Reported #1078464; confirm residential limited grading rather than unnecessary engineered shoring.","level":"Scope evidence / conditional","links":[{"url":"https://www.zagrosshoring.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1078464","label":"CSLB record"}]},"landscape-v1-in-bloom":{"review":"Small independent review sample; no robust review total verified.","fit":"Local planting, landscape installation, irrigation and lighting; useful garden-focused bidder.","check":"Company lists C27 #991650; confirm hillside/garden references, plant sizes and irrigation zoning.","level":"Scope evidence / conditional","links":[{"url":"https://www.inbloomlandscapingla.com/landscape-installation/woodland-hills-ca","label":"Company website"},{"url":"https://www.cslb.ca.gov/991650","label":"CSLB record"}]},"c15-8-0":{"review":"4.9 / 56 Angi reviews.","fit":"Closet organization specialist; comparison to modular cabinetry.","check":"Reported C6 #628749; price recessed organizers and doors independently.","level":"Review / scope evidence","links":[{"url":"https://www.angi.com/companylist/us/ca/chatsworth/west-coast-organizers-inc-reviews-7405028.htm","label":"Review evidence"}]},"c15-8-1":{"review":"37 Google reviews displayed by company website; independent count not confirmed.","fit":"Local closet organization and custom storage.","check":"Confirm willingness to install owner-specified modular systems and existing openings.","level":"Review / scope evidence","links":[{"url":"https://organizitco.com/","label":"Review evidence"}]},"c15-8-2":{"review":"4.7 / 238 Yelp reviews reported by ProvenExpert.","fit":"Closet design/installation alternative.","check":"Compare economical modular units rather than automatically purchasing custom built-ins.","level":"Review / scope evidence","links":[{"url":"https://www.provenexpert.com/en-us/inspired-closets-los-angeles/","label":"Review evidence"}]},"cab-3wood":{"review":"5.0 / 14 Birdeye reviews; reviews mention smaller modifications and finish matching.","fit":"Good fit for appliance opening and cabinet additions rather than full kitchen replacement.","check":"Request fixed quote, matching stain/wood and verification of appliance dimensions.","level":"Review / scope evidence","links":[{"url":"https://reviews.birdeye.com/3-wood-workers-inc-166986102778596","label":"Review evidence"}]},"cab-westvalley":{"review":"No independent review total established in research; BuildZoom lists active C6.","fit":"Local custom cabinetmaker; potential repair/addition scope.","check":"Verify #516579 and minimum project size; compare partial modification quote.","level":"Scope evidence / conditional","links":[{"url":"https://www.buildzoom.com/contractor/west-valley-custom-cabinetry-inc","label":"License profile"},{"url":"https://www.cslb.ca.gov/516579","label":"CSLB record"}]},"cab-funtime":{"review":"4.7 / 26 Birdeye reviews; mixed feedback includes low ratings.","fit":"Custom cabinet shop for small additions, matching finish and appliance-fit changes.","check":"Verify #936353, minimum job size and recent small-project references.","level":"Review / scope evidence","links":[{"url":"https://reviews.birdeye.com/funtime-cabinet-factory-147191177553474","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/936353","label":"CSLB record"}]},"u-ma":{"review":"5.0 / 11 Loc8NearMe reviews; one describes eight dining chairs.","fit":"Especially relevant for reupholstering a dining set.","check":"Preserve frame and finish; quote fabric, labor, foam, pickup and delivery.","level":"Review / scope evidence","links":[{"url":"https://www.loc8nearme.com/california/northridge/m-and-a-upholstery/5388049/","label":"Review evidence"}]},"u-jose":{"review":"5.0 / 73 Thumbtack listing reported; exact current profile should be reconfirmed.","fit":"Upholstery repair and restoration alternative.","check":"Request high-back dining chair examples, stain-resistant fabric and per-chair quote.","level":"Review / scope evidence","links":[{"url":"https://www.thumbtack.com/ca/los-angeles/sofa-cleaners","label":"Review evidence"},{"url":"https://upholsterybyjose.net/","label":"Company website"}]},"u-westvalley":{"review":"Review examples describe furniture stitching and upholstery workmanship; precise total not established.","fit":"Longstanding local upholstery shop.","check":"Ask for matching chair-set photos, fabric warranty and total price.","level":"Review / scope evidence","links":[{"url":"https://www.loc8nearme.com/california/canoga-park/west-valley-upholstery/5041282/","label":"Review evidence"},{"url":"https://westvalleyupholstery.com/","label":"Company website"}]},"research-v2-pearl":{"review":"5.0 / 149 Houzz reviews; steam-shower review evidence.","fit":"Reseda remodeler with completed steam shower experience.","check":"Website states $7k minimum; typical Houzz project larger. Request conversion-only scope. BBB lists #955824 expiration Dec 31 2026; recheck renewal.","level":"Review / scope evidence","links":[{"url":"https://www.houzz.com/professionals/general-contractors/pearl-remodeling-pfvwus-pf~1887476655","label":"Review evidence"},{"url":"https://www.pearlremodeling.com/contact-us/","label":"Company website"},{"url":"https://www.cslb.ca.gov/955824","label":"CSLB record"}]},"research-v2-eco":{"review":"Steam shower project photo on Houzz; company profile history should be matched to current entity.","fit":"Published steam shower project; bathroom remodeling specialty.","check":"CSLB Dec 10 snapshot active B #1152498, issued Mar 2026, no-employee WC exemption. Verify prior project identity, crew/subcontractor insurance and steam-rated membrane.","level":"Conditional / entity and crew check","links":[{"url":"https://www.houzz.com/photos/master-bathroom-remodeling-with-a-steam-shower-contemporary-bathroom-los-angeles-phvw-vp~116871945","label":"Steam shower portfolio"},{"url":"https://byecodesign.com/","label":"Company website"},{"url":"https://www.cslb.ca.gov/1152498","label":"CSLB record"}]},"research-v2-raa":{"review":"4.5 / 139 Google reviews reported by Birdeye.","fit":"Local bathroom remodeling and waterproofing service.","check":"Ordinary waterproof shower is not steam-rated. Confirm actual steam installations, vapor retarder, generator and price for limited conversion; company advertises larger jobs.","level":"Conditional / steam experience","links":[{"url":"https://reviews.birdeye.com/raa-construction-group-166335642383783","label":"Review evidence"},{"url":"https://raaconstructiongroup.com/services/bathroom-remodeling","label":"Company website"},{"url":"https://www.cslb.ca.gov/1047380","label":"CSLB record"}]},"research-v2-ari":{"review":"5.0 / 58 Google Maps reviews (listing snapshot).","fit":"Structural site and building assessments, wood framing and residential renovation.","check":"Request independent written findings and CA PE/SE license; separate necessary repair design/geotech.","level":"Review / scope evidence","links":[{"url":"https://www.google.com/maps/search/Ari+Structural+Sherman+Oaks+CA","label":"Review evidence"},{"url":"https://aristructural.com/services/","label":"Company website"},{"url":"https://search.dca.ca.gov/","label":"CA professional license lookup"}]},"research-v2-level":{"review":"4.6 / 270 HomeAdvisor reviews; may aggregate multiple regions.","fit":"Independent structural inspection and engineering, including California service.","check":"Confirm local assigned engineer and active California license; fixed fee for diagnostic report.","level":"Review / scope evidence","links":[{"url":"https://www.homeadvisor.com/rated.LevelEngineeringLos.127245470.html","label":"Review evidence"},{"url":"https://levelengineering.com/ca/","label":"Company website"},{"url":"https://search.dca.ca.gov/","label":"CA professional license lookup"}]},"research-v2-jn":{"review":"4.9 / 31 Google Maps reviews (listing snapshot).","fit":"Residential structural engineering and consulting in multiple construction materials.","check":"Confirm willingness to do independent diagnostic site visit and active California PE/SE.","level":"Review / scope evidence","links":[{"url":"https://www.google.com/maps/search/JN+Structural+Engineering+Los+Angeles","label":"Review evidence"},{"url":"https://www.jnstructural.com/","label":"Company website"},{"url":"https://search.dca.ca.gov/","label":"CA professional license lookup"}]},"research-v2-ezavd":{"review":"5.0 / 21 reviews on Birdeye.","fit":"Installation and wiring service; relevant for owner-purchased audio equipment.","check":"Reported #1045014; verify owner equipment install, rated ceiling mounts, low-voltage scope and licensed electrical subcontractor.","level":"Review / scope evidence","links":[{"url":"https://reviews.birdeye.com/ez-audio-video-data-solutions-166986118324022","label":"Review evidence"},{"url":"https://www.ezavd.com/index","label":"Company website"},{"url":"https://www.cslb.ca.gov/1045014","label":"CSLB record"}]},"research-v2-apd":{"review":"5.0 / 35 Houzz reviews.","fit":"Multiroom sound, smart home and wiring expertise.","check":"Reported #967923; confirm owner-purchased Sonos/Sonance installation and separate mains electrical quote.","level":"Review / scope evidence","links":[{"url":"https://www.houzz.com/professionals/home-automation-and-home-media/apd-smart-homes-and-wiring-pfvwus-pf~1796321070","label":"Review evidence"},{"url":"https://www.cslb.ca.gov/967923","label":"CSLB record"}]},"research-v2-shelleys":{"review":"4.6 / 56 reviews reported by Loc8NearMe. HTA directory lists integration expertise.","fit":"Local higher-end audio installer with Sonos/Sonance experience.","check":"Reported #915244; price install-only and avoid replacing selected gear.","level":"Review / scope evidence","links":[{"url":"https://www.loc8nearme.com/california/woodland-hills/shelleys-stereo/3236666/","label":"Review evidence"},{"url":"https://htacertified.org/company/Smart-home-theater-design-installation-by-shelleys-stereo-los-angeles-ca/","label":"HTA profile"},{"url":"https://www.cslb.ca.gov/915244","label":"CSLB record"}]},"c2-2-2":{"review":"Not ranked in current top three.","fit":"Retained alternative; better evidence of specialized lining among ranked candidates.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c4-2-0":{"review":"Not ranked in current top three.","fit":"Handyman advertises unlicensed work; only legally eligible minor work, not a replacement for licensed specialty contractor.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c4-9-0":{"review":"Not ranked in current top three.","fit":"Insufficient comparative review/qualification evidence.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c7-8-2":{"review":"Not ranked in current top three.","fit":"Retain prior contact; review CSLB complaint disclosure and current status before considering.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c7-8-3":{"review":"Not ranked in current top three.","fit":"Retain prior contact; comparable scope evidence stronger for ranked candidates.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c8-2-1":{"review":"Not ranked in current top three.","fit":"Retained for replacement/service; new installation capability needs confirmation.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c8-2-2":{"review":"Not ranked in current top three.","fit":"Manufacturer referral, not an independent installation bidder.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c15-8-3":{"review":"Not ranked in current top three.","fit":"Generic installer placeholder; identify actual company before bidding.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"landscape-v1-discount-landscape":{"review":"Not ranked in current top three.","fit":"Synthetic turf focus less aligned with garden and slope transformation.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"landscape-v1-rr-demo":{"review":"Not ranked in current top three.","fit":"Small independent review sample (5.0 / 2 reported); heavy earthwork may not suit limited residential scope.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"landscape-v1-hutchinson":{"review":"Not ranked in current top three.","fit":"Directory-listed grading candidate; current identity, references and coverage not confirmed.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"landscape-v1-nw-trees":{"review":"Not ranked in current top three.","fit":"Retained tree service candidate; not ranked after comparing stronger evidence.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"landscape-v1-above-beyond":{"review":"Not ranked in current top three.","fit":"Retained tree service candidate; not ranked after comparing stronger evidence.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]},"c6-8-1":{"review":"Not ranked in current top three.","fit":"Retained alternative fireplace service candidate.","check":"Verify current scope, reviews and qualifications independently.","level":"Reserve / not ranked","links":[]}};
+  const roles = [{"name":"Sewer","project":"sewer","scope":"Price CIPP lateral repair through street/city connection, preserve sound ABS, include permits, access, cleanup, test and warranty. Compare exact footage and method.","ids":["c2-2-1","c2-2-0","research-v2-fix-it-quick"]},{"name":"Plumbing / water heater","project":"plumbing","scope":"Quote 80-gallon hybrid heater as a separate line, pressure regulator, laundry gas cap, valves and fixture repairs. Check space, condensate, circuit, permit and LADWP eligibility.","ids":["c2-7-1","c2-7-2","c2-7-0"]},{"name":"HVAC & attic","project":"hvac","scope":"Price two correctly sized inverter heat pumps, new ducts and necessary returns. Compare AC Pro X and Trane, not XB substitution. Assess insulation/load first; show matched AHRI ratings, permits, rebates and labor/parts warranties.","ids":["c3-1-2","c3-1-0","c3-1-1"]},{"name":"Doors / windows","project":"doors","scope":"Repair failed sash balances, cables, door locks and seals. Retain serviceable windows/doors; separate any safety glazing replacement.","ids":["c4-2-1","c4-2-2","research-v2-red-stag"]},{"name":"Garage door","project":"doors","scope":"Diagnose existing opener and door balance; quote quiet belt-drive battery-backup opener only if necessary. Keep door if safe.","ids":["c4-9-1","research-v2-gate-masters","c4-9-2"]},{"name":"General repairs","project":"gc","scope":"Itemize targeted roof/flashing, electrical safety, balcony wood and waterproofing, garage fire separation, drainage, minor finishes. Require licensed trades and no duplicate specialist scope.","ids":["c5-1-0","c5-1-1","c5-1-2"]},{"name":"Termites / wood","project":"pest","scope":"Independent inspection: distinguish active colonies, previous damage and fungal decay. Quote localized treatment where feasible; itemize wood repair and warranty separately.","ids":["c6-2-0","c6-2-1","c6-2-2"]},{"name":"Chimneys / fireplaces","project":"chimney","scope":"Quote disconnected flue repair, chase/flashing, gas shutoffs, seals and damper clamps. Safe operation test; no cosmetic fireplace rebuild.","ids":["c6-8-3","c6-8-2","c6-8-0"]},{"name":"Pool / spa","project":"pool","scope":"Preserve angled shell where feasible, reduce to specified actual water depth, flush spa and Baja shelf, no waterfall. Coordinate safety cover before shell changes; itemize equipment, electric heat pump/gas spa heat, plumbing, deck and permits.","ids":["c7-8-1","landscape-v1-moda","c7-8-0"]},{"name":"Pool safety cover","project":"pool","scope":"Compare recessed and deck-mounted automatic safety cover options for existing geometry. Include vault/drainage, power, track, fabric, safety certification, maintenance and warranty.","ids":["c8-2-0","research-v2-poolsafe","research-v2-coverbiz"]},{"name":"Tree removal & clearing","project":"hill","scope":"Quote selective removals, brush clearing, stump options, haul-away and slope access. Protect retained trees, pool, drainage and property. Coordinate with grading design. ","ids":["research-v2-your-way","landscape-v1-gomez","research-v2-arborist-crew"]},{"name":"Hillside preparation","project":"hill","scope":"Make selected slope areas usable with minimal grading/terracing. Separate earthwork, drainage, required retaining, haul-away and engineer/permit costs. No blanket retaining reconstruction.","ids":["research-v2-gl","research-v2-regal","landscape-v1-zagros"]},{"name":"Final landscaping","project":"landscape","scope":"Design low-maintenance Japanese-inspired garden, fruit trees, shade/hammock areas, drip irrigation and lighting. Quote planting after grading and underground work; separate hardscape.","ids":["research-v2-gl","research-v2-regal","landscape-v1-in-bloom"]},{"name":"Covered patio / pavilion","project":"yard","scope":"Quote covered lounge/dining pavilion, prep counter/sink, lighting and fan provisions. Separate structure, engineering, electrical and finishes from pool/grading/planting.","ids":["landscape-v1-moda","research-v2-regal","research-v2-gl"]},{"name":"Closets","project":"closets","scope":"Price three recessed closets using modular organizer systems and solid doors. Verify opening dimensions, actual door clearances and install labor; no unnecessary bespoke wardrobes.","ids":["c15-8-0","c15-8-1","c15-8-2"]},{"name":"Cabinetry","project":"cabinet","scope":"Quote targeted shoe/fridge-adjacent cabinets and oven opening modification. Preserve serviceable cabinetry, match existing finish, measure appliances first.","ids":["cab-3wood","cab-westvalley","cab-funtime"]},{"name":"Dining upholstery","project":"upholstery","scope":"Reupholster dining chairs while preserving frame and original wood finish; plain backs, high-quality stain-resistant fabric, no nailheads. Compare per-chair and complete-set cost.","ids":["u-ma","u-jose","u-westvalley"]},{"name":"Steam shower","project":"shower","scope":"Convert existing conventional shower: steam-rated waterproof/vapor system including ceiling, sealed glass, generator sizing, dedicated electrical/plumbing, bench, controls and ventilation outside enclosure. Preserve usable finishes when feasible.","ids":["research-v2-pearl","research-v2-eco","research-v2-raa"]},{"name":"Independent structural assessment","project":"gc","scope":"Only where findings warrant: independent assessment of altered trusses, balcony, floor and slope/retaining concerns. Quote inspection/report first, then necessary design separately. Confirm geotechnical referral if needed.","ids":["research-v2-ari","research-v2-level","research-v2-jn"]},{"name":"Audio / low voltage","project":"audio","scope":"Four zones, install owner-selected Sonos/Sonance. Rated ceiling mounts for Era 300, outdoor speaker wire/conduit before paving, labeled runs, ventilation and licensed power/electrical where needed. Quote labor separately.","ids":["research-v2-ezavd","research-v2-apd","research-v2-shelleys"]}];
+  function install() {
+    if (window.__remodelContractorsInstalled) return;
+    window.__remodelContractorsInstalled = true;
+    const originalNormalize = normalize;
+    normalize = function(state) {
+      const out = originalNormalize(state);
+      if (!Array.isArray(out.customContacts)) out.customContacts = [];
+      return out;
+    };
+
+    const types = [
+      ['c2-2-', 'Sewer', 'sewer'],
+      ['c2-7-', 'Plumbing / water heater', 'plumbing'],
+      ['c3-1-', 'HVAC & attic', 'hvac'],
+      ['c4-2-', 'Doors / windows', 'doors'],
+      ['c4-9-', 'Garage door', 'doors'],
+      ['c5-1-', 'General repairs', 'gc'],
+      ['c6-2-', 'Termites / wood', 'pest'],
+      ['c6-8-', 'Chimneys / fireplaces', 'chimney'],
+      ['c7-8-', 'Pool / spa', 'pool'],
+      ['c8-2-', 'Pool safety cover', 'pool'],
+      ['c15-8-', 'Closets', 'closets'],
+      ['u-', 'Dining upholstery', 'upholstery'],
+      ['cab-', 'Cabinetry', 'cabinet']
+    ];
+    function categorize(c) {
+      const t=types.find(([prefix])=>c.id.startsWith(prefix));
+      if(t)return {...c,group:t[1],project:t[2]};
+      if(c.id.startsWith('landscape-v1-')){
+        const g=c.group||'';
+        return {...c,group:/tree|clearing/i.test(g)?'Tree removal & clearing':c.project==='hill'?'Hillside preparation':'Final landscaping'};
+      }
+      return c;
+    }
+    const migration=[...starter,...researched];
+    contacts=function(){
+      const all=[...(D?.contacts||[]),...(S?.customContacts||[])],seen=new Set();
+      return all.filter(c=>{if(!c||!c.id||c.archived||seen.has(c.id))return false;seen.add(c.id);return true;}).map(categorize);
+    };
+    let showAllContacts=false,activeRole=null;
+    const roleFor=name=>roles.find(r=>r.name===name);
+    function resolveCandidate(id,all){
+      const exact=all.find(c=>c.id===id);if(exact)return exact;
+      // If a user already added the same company before this upgrade, keep their ID and notes.
+      const m=migration.find(x=>x.id===id);return m?all.find(c=>norm(c.name)===norm(m.name)):undefined;
+    }
+    function evidenceFor(c){return audit[c.id]||audit[migration.find(m=>norm(m.name)===norm(c.name))?.id]||null;}
+    function rankedRows(all){
+      return roles.flatMap(r=>r.ids.map((id,i)=>{
+        const c=resolveCandidate(id,all);return c?{...c,group:r.name,project:r.project,rank:i+1,role:r.name}:null;
+      }).filter(Boolean));
+    }
+    function allRows(all){
+      const ranked=rankedRows(all),keys=new Set(ranked.map(c=>c.id+'|'+c.group));
+      return [...ranked,...all.filter(c=>!keys.has(c.id+'|'+c.group)&&!ranked.some(x=>x.id===c.id)).map(c=>({...c,role:'',rank:null}))];
+    }
+    const oldCard=contactCard;
+    contactCard=function(c){
+      const a=evidenceFor(c),role=c.role||'';
+      return oldCard(c).replace('data-contact=',`data-audit-role="${e(role)}" data-contact=`).replace('</button>',`${c.rank?`<span class="muted">${c.rank===1?'First call':c.rank===2?'Second bid':'Third bid'}${a&&/Conditional|Existing bid/.test(a.level)?' · conditional':''}</span>`:''}${a?`<span class="rnote">${e(a.review)}</span>`:''}</button>`);
+    };
+    contactList=function(){
+      const q=ui.conQ.trim().toLowerCase(),all=contacts();
+      const list=(showAllContacts||q?allRows(all):rankedRows(all)).filter(c=>(ui.conGroup==='All'||c.group===ui.conGroup)&&(!q||[c.name,c.group,c.detail,(S.contact[c.id]||{}).notes,evidenceFor(c)?.fit].join(' ').toLowerCase().includes(q)));
+      if(!list.length)return '<p class="empty">No matching contractors. Try Show all contacts or clear the filter.</p>';
+      return uniq(list.map(c=>c.group)).map(g=>`<h3 style="margin:18px 2px 4px">${e(g)}</h3>${roleFor(g)&&!showAllContacts&&!q?`<p class="muted" style="margin:4px 2px 8px">${e(roleFor(g).scope)}</p>`:''}<div class="cards">${list.filter(c=>c.group===g).map(contactCard).join('')}</div>`).join('');
+    };
+    function addStarterDirectory(){
+      if(!loggedIn||!S||S.contractorAuditV2)return;
+      act(s=>{
+        if(s.contractorAuditV2)return;
+        if(!Array.isArray(s.customContacts))s.customContacts=[];
+        const all=[...(D.contacts||[]),...s.customContacts];
+        for(const c of migration){
+          if(!all.some(x=>x.id===c.id||norm(x.name)===norm(c.name))){s.customContacts.push(clone(c));all.push(c);}
+        }
+        s.landscapeDirectoryV1=true;s.contractorAuditV2=true;
+      },{rerender:false});
+    }
+    const oldRender=render;
+    render=function(...args){addStarterDirectory();return oldRender(...args);};
+    function projectFor(group){
+      const r=roleFor(group);if(r)return r.project;
+      const t=types.find(x=>x[1]===group);if(t)return t[2];
+      if(/tree removal|clearing|hillside|grading|retaining/i.test(group))return 'hill';
+      if(/landscap|irrigation|garden/i.test(group))return 'landscape';
+      if(/upholstery/i.test(group))return 'upholstery';
+      return PROJECT_MAP[group]||'';
+    }
+    const oldGuess=guessProject;
+    guessProject=function(c){const p=c.project||projectFor(c.group||'');return p&&(D.budget||[]).some(r=>r[0]===p)?p:oldGuess(c);};
+    const oldPeople=peopleView;
+    peopleView=function(){
+      if(ui.conMode!=='Contractors')return oldPeople();
+      const all=contacts(),rows=rankedRows(all),groups=uniq([...roles.map(r=>r.name),...(showAllContacts?allRows(all).map(c=>c.group):[])]);
+      if(!['All',...groups].includes(ui.conGroup))ui.conGroup='All';
+      return `<div class="pagehead"><h2>Contractors</h2><span class="muted">${S.bids.length} bids</span></div>
+      ${seg('conMode',['Contractors','Bids'],ui.conMode)}
+      <div class="actions"><button type="button" class="btn primary" data-hq-add="1">+ Add contractor</button><button type="button" class="btn" data-hq-all="1">${showAllContacts?'Show shortlist':'Show all contacts'}</button></div>
+      <div class="card" style="padding:12px;margin:8px 0"><strong>${showAllContacts?'Full contact directory':rows.length+' ranked bidder slots / '+roles.length+' projects'}</strong><p class="muted" style="margin:4px 0">${showAllContacts?'Original and new contacts retained; rankings are visible for shortlist members.':'Three initial candidates per project; companies may appear in more than one project. Scope fit and review evidence prioritized, with conditional candidates clearly marked.'} Research snapshot Dec 12, 2026. Not approved to hire. Confirm license, insurance, availability, references and comparable bids.</p><p class="muted" style="margin:4px 0">Tap any contractor for scope, evidence and questions. No review scores are invented for missing data.</p></div>
+      <input class="search" type="search" data-q="conQ" placeholder="Search any contractor, trade or notes" value="${e(ui.conQ)}" aria-label="Search contractors"><div class="chips">${['All',...groups].map(g=>`<button type="button" class="chip ${ui.conGroup===g?'on':''}" data-congroup="${e(g)}">${e(g)}</button>`).join('')}</div><div id="list">${contactList()}</div>`;
+    };
+
+    function contractorForm(id) {
+      const c = id ? (S.customContacts || []).find(x => x.id === id && !x.archived) : null;
+      if (id && !c) return;
+      const groups = uniq([...roles.map(r=>r.name), ...contacts().map(x=>x.group)]);
+      const group = c ? categorize(c).group : (ui.conGroup !== 'All' ? ui.conGroup : 'Final landscaping');
+      const project = c?.project || projectFor(group);
+      const note = c ? (S.contact[c.id] || {}).notes || '' : '';
+      openSheet(`<form id="hqContractorForm" data-id="${e(c?.id || '')}">${head(c?'Edit contractor':'Add contractor')}
+        <label class="field">Company or contractor name<input name="name" value="${e(c?.name || '')}" required maxlength="180"></label>
+        <label class="field">Trade / specialty<input name="group" list="hqGroups" value="${e(group)}" required maxlength="120"></label>
+        <datalist id="hqGroups">${groups.map(g=>`<option value="${e(g)}"></option>`).join('')}</datalist>
+        <label class="field">Budget category<select name="project" required><option value="">Choose a category</option>${(D.budget || []).map(([k,n])=>`<option value="${e(k)}" ${k===project?'selected':''}>${e(n)}</option>`).join('')}</select></label>
+        <label class="field">Phone<input name="phone" type="tel" value="${e((c?.phones || []).join(', '))}" placeholder="818-555-0100"></label>
+        <label class="field">Website<input name="website" type="url" value="${e(c?.links?.[0]?.url || '')}" placeholder="https://"></label>
+        <label class="field">Services / scope<textarea name="scope" rows="3">${e(c?detailText(c):'')}</textarea></label>
+        <label class="field">Notes<textarea name="notes" rows="3">${e(note)}</textarea></label>
+        <button class="btn primary big" type="submit">${c?'Save contractor':'Add contractor'}</button>
+        ${c?`<button type="button" class="btn danger big" data-hq-archive="${e(c.id)}">Archive contractor</button>`:''}
+        <p class="error" id="hqContactError" role="alert"></p>
+      </form>`);
+    }
+
+    const oldContactSheet=contactSheet;
+    contactSheet=function(id){
+      oldContactSheet(id);
+      const c=contacts().find(x=>x.id===id);if(!c)return;
+      const a=evidenceFor(c),r=activeRole&&activeRole.id===id?roleFor(activeRole.role):null;
+      const scope=r?`<div class="label">Bid scope · ${e(r.name)}</div><p class="detail">${e(r.scope)}</p>`:'';
+      $('sheetBody').insertAdjacentHTML('beforeend',`<section class="card" style="padding:12px;margin:12px 0;box-shadow:inset 0 0 0 1px var(--line)">${scope}<div class="label">Research / due diligence</div>${a?`<p><strong>${e(a.level)}</strong></p><p class="detail">${e(a.review)}</p><div class="label">Why this candidate</div><p class="detail">${e(a.fit)}</p><div class="label">Before hiring</div><p class="detail">${e(a.check)}</p><div class="actions">${linkList(a.links)}</div>`:'<p class="muted">Owner-added or reserve contact. No independent research assessment recorded.</p>'}<p class="muted">Research snapshot Dec 12, 2026; ratings from named public sources can change. Require current applicable license, liability and workers compensation evidence, references and a comparable written bid before awarding work.</p><div class="actions">${linkList([{url:'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx',label:'Check CSLB license'},{url:'https://search.dca.ca.gov/',label:'Check professional / pest registration'}])}</div></section>`);
+      if((S.customContacts||[]).some(c=>c.id===id&&!c.archived))$('sheetBody').insertAdjacentHTML('beforeend',`<button type="button" class="btn big" data-hq-edit="${e(id)}">Edit contractor details</button>`);
+    };
+    const oldBid=bidSheet;
+    bidSheet=function(bidId,contactId){
+      oldBid(bidId,contactId);
+      const r=!bidId&&contactId&&activeRole?.id===contactId?roleFor(activeRole.role):null;
+      if(r){const f=$('bidForm');if(f&&(D.budget||[]).some(x=>x[0]===r.project)){f.elements.project.value=r.project;if(!f.elements.notes.value)f.elements.notes.value='Scope: '+r.name+'\n';}}
+    };
+
+    document.addEventListener('click', ev => {
+      if (!loggedIn) return;
+      const b = ev.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if(d.contact)activeRole={id:d.contact,role:d.auditRole||''};
+      if (d.hqAll) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        showAllContacts=!showAllContacts; ui.conGroup='All'; render(); return;
+      }
+      if (d.hqAdd || (b.id==='fab' && tab==='people' && ui.conMode==='Contractors')) {
+        ev.preventDefault(); ev.stopImmediatePropagation(); contractorForm(); return;
+      }
+      if (d.hqEdit) {
+        ev.preventDefault(); ev.stopImmediatePropagation(); contractorForm(d.hqEdit); return;
+      }
+      if (d.hqArchive) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        if (!confirm('Archive this contractor? Existing bids and notes will be kept.')) return;
+        const id = d.hqArchive;
+        act(s => {
+          const c = (s.customContacts || []).find(x => x.id === id);
+          if (c) c.archived = true;
+        }, {rerender:false});
+        ui.conGroup='All'; closeSheet(); render();
+      }
+    }, true);
+
+    document.addEventListener('change', ev => {
+      const f = ev.target.closest('#hqContractorForm');
+      if (!f || ev.target.name !== 'group') return;
+      const p = projectFor(ev.target.value.trim());
+      if (p && (D.budget || []).some(r=>r[0]===p)) f.elements.project.value = p;
+    });
+
+    document.addEventListener('submit', ev => {
+      const f=ev.target;
+      if (f.id !== 'hqContractorForm' || !loggedIn) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const data=new FormData(f), get=k=>String(data.get(k)||'').trim();
+      const id=f.dataset.id || 'custom-contact-'+uid();
+      const name=get('name'),group=get('group'),project=get('project'),website=get('website');
+      const error=$('hqContactError');
+      if (!name || !group || !(D.budget || []).some(r=>r[0]===project)) {
+        error.textContent='Enter a name, trade and budget category.'; return;
+      }
+      if (contacts().some(c=>c.id!==id && norm(c.name)===norm(name))) {
+        error.textContent='This contractor is already in your directory.'; return;
+      }
+      if (website && !safeURL(website)) {error.textContent='Use an https:// or http:// website.';return;}
+      const phones=get('phone').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+      if (phones.some(x=>x.replace(/\D/g,'').length<7)) {error.textContent='Enter a valid phone number or leave it blank.';return;}
+      const record={id,name,group,project,detail:name+'\n'+get('scope'),phones,links:website?[{url:website,label:'Website'}]:[],page:null};
+      const notes=get('notes');
+      act(s=>{
+        if (!Array.isArray(s.customContacts)) s.customContacts=[];
+        const i=s.customContacts.findIndex(c=>c.id===id);
+        if (i>=0) s.customContacts[i]={...s.customContacts[i],...record};
+        else s.customContacts.push(record);
+        (s.contact[id]=s.contact[id]||{}).notes=notes;
+      },{rerender:false});
+      ui.conMode='Contractors';ui.conGroup='All';ui.conQ='';
+      closeSheet();render();
+    },true);
+
+    if (loggedIn) render();
+    if (linkKey && !loggedIn) {
+      const f=$('loginForm');
+      if (f) {
+        f.querySelector('#apiEndpoint').value=API;
+        f.querySelector('#accessKey').value=linkKey;
+        f.querySelector('#rememberDevice').checked=true;
+        connect(f);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', install, {once:true});
+  } else install();
+})();
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const M=$('main'), sheet=$('sheet');
+const STORE='remodel-hq-remembered:'+location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
+const ENDPOINT_STORE='remodel-hq-endpoint';
+
+const CON_ST=['Not contacted','Called','Visit scheduled','Quote received','Selected','Not selected'];
+const BID_ST=['Received','Negotiating','Accepted','Not selected'];
+const BUY_ST=['Not ordered','Price check','Ordered','Purchased','Not needed'];
+const PROJECT_MAP={'Sewer & plumbing':'plumbing','HVAC & attic':'hvac','Doors & garage':'doors','General repairs':'gc','Termites & fireplaces':'pest','Pool & backyard':'pool','Closets':'closets','Shower & cabinetry':'shower','Audio':'audio'};
+
+/* ---------- state ---------- */
+let D=null, confirmed=null, S=null, revision=null, ops=[], pending=null;
+let inFlight=false, loggedIn=false, endpoint='', secret='';
+let saveTimer=null, retryTimer=null, retryDelay=2000, toggleTimer=null;
+let lastPull=0, lastSaved=null, conflictTries=0, syncState='off', sheetReturn=null;
+let tab='tasks';
+const ui={taskMode:'Open',taskQ:'',open:{},lastGroup:'',conMode:'Contractors',conQ:'',conGroup:'All',selFilter:'To order',selQ:''};
+
+/* ---------- helpers ---------- */
+function e(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function uid(){return globalThis.crypto?.randomUUID?.()||(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
+function uniq(a){return [...new Set(a.filter(x=>x!=null&&x!==''))];}
+function isNum(v){return v!==''&&v!=null&&Number.isFinite(Number(v));}
+function money(v){return Number(v).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function safeURL(v){return /^https?:\/\//i.test(v||'')?v:'';}
+function tel(p){let d=String(p).replace(/\D/g,'');if(d.length===10)d='1'+d;return 'tel:+'+d;}
+function bar(a,b){return `<div class="bar"><span style="width:${b?Math.round(100*a/b):0}%"></span></div>`;}
+function pillClass(s){if(['Selected','Purchased','Accepted','Quote received'].includes(s))return 'good';if(['Ordered','Visit scheduled','Negotiating','Called','Received','Price check'].includes(s))return 'mid';if(s==='Not selected')return 'bad';return '';}
+function pill(s){return `<span class="pill ${pillClass(s)}">${e(s)}</span>`;}
+function seg(key,opts,cur){return `<div class="seg">${opts.map(o=>`<button type="button" class="${o===cur?'on':''}" data-seg="${key}" data-v="${e(o)}">${e(o)}</button>`).join('')}</div>`;}
+function linkList(links){return (links||[]).filter(l=>safeURL(l.url)).map(l=>`<a class="btn small" href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${e(l.label||'Website')} ↗</a>`).join('');}
+function isEndpoint(v){return /^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec$/.test(v);}
+const ICON={
+ tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+ picks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+};
+const TABS=[['tasks','Tasks'],['people','Contractors'],['picks','Selections'],['more','More']];
+
+function blankState(){return {v:1,done:{},taskNotes:{},contact:{},budget:{},purchases:{},bids:clone(D.quotes||[]),notes:'',customTasks:[],decisions:{},customProducts:[],captures:[],goalEdits:{}};}
+function normalize(s){
+ const out={...blankState(),...(s||{})};
+ ['done','taskNotes','contact','budget','purchases','decisions','goalEdits'].forEach(k=>{if(!out[k]||typeof out[k]!=='object'||Array.isArray(out[k]))out[k]={};});
+ ['bids','customTasks','customProducts','captures'].forEach(k=>{if(!Array.isArray(out[k]))out[k]=[];});
+ if(typeof out.notes!=='string')out.notes='';
+ out.v=1;return out;
+}
+function rebuild(){S=clone(confirmed);ops.forEach(op=>{try{op(S);}catch(err){}});}
+
+/* ---------- sync engine: every edit is a small replayable change ---------- */
+function act(op,opts={}){
+ if(!loggedIn)return;
+ ops.push(op);op(S);
+ if(opts.rerender!==false)render();
+ scheduleSave();
+}
+function scheduleSave(ms=900){clearTimeout(saveTimer);setSync('pending');saveTimer=setTimeout(flush,ms);}
+function setSync(s,msg){
+ syncState=s;
+ const map={off:'Not connected',pending:'Saving…',saving:'Saving…',merging:'Syncing…',saved:'Saved',offline:'Offline · will retry',error:msg||'Sync problem'};
+ const b=$('syncBtn');b.dataset.s=s==='pending'?'saving':s;$('syncText').textContent=map[s]||s;
+ const d=$('syncDetail');if(d)d.textContent=syncDetail();
+}
+function syncDetail(){
+ if(!loggedIn)return '';
+ let t='Cloud revision '+revision;
+ if(lastSaved)t+=' · last saved '+lastSaved.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+ if(ops.length)t+=' · '+ops.length+' change'+(ops.length>1?'s':'')+' waiting';
+ if(syncState==='error')t+=' · '+$('syncText').textContent;
+ return t;
+}
+async function api(action,extra={},keepalive=false){
+ const body=JSON.stringify({action,key:secret,...extra});
  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),45000);
  try{
-  const res=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,key:secret,...extra}),signal:ctrl.signal});
+  const res=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:ctrl.signal,keepalive:keepalive&&body.length<60000});
   if(!res.ok)throw Error('HTTP '+res.status);
-  let v;try{v=await res.json();}catch(err){throw Error('Expected JSON. Check deployment access and the /exec URL.');}
-  if(!v||typeof v.ok!=='boolean')throw Error('Unexpected API response.');
+  let v;try{v=await res.json();}catch(err){throw Error('The server did not answer with project data. Check the web app deployment.');}
+  if(!v||typeof v.ok!=='boolean')throw Error('Unexpected server response.');
   return v;
  }finally{clearTimeout(timer);}
 }
-function scheduleSave(delay=1600){clearTimeout(saveTimer);saveTimer=setTimeout(flush,delay);}
-function save(){if(!loggedIn)return;dirty=true;serial++;if(conflicted){indicator('Conflict - export or reload');return;}indicator('Unsaved changes');scheduleSave();}
-function requestId(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);}
-async function flush(){
- clearTimeout(saveTimer);if(!loggedIn||inFlight||conflicted||!dirty)return;
- inFlight=true;indicator('Syncing...');
- if(!pending)pending={state:JSON.parse(JSON.stringify(S)),revision,requestId:requestId(),serial};
+function retryLater(){
+ setSync('offline');
+ clearTimeout(retryTimer);retryTimer=setTimeout(flush,retryDelay);
+ retryDelay=Math.min(retryDelay*2,60000);
+}
+async function flush(opts={}){
+ clearTimeout(saveTimer);
+ if(!loggedIn||inFlight)return;
+ if(!pending){
+  if(!ops.length){setSync('saved');return;}
+  pending={state:clone(S),revision,requestId:uid(),count:ops.length};
+ }
+ inFlight=true;setSync('saving');
+ let next=null;
  try{
-  const v=await api('save',{state:pending.state,revision:pending.revision,requestId:pending.requestId});
-  if(v.code==='CONFLICT'){conflicted=true;indicator('Conflict - export or reload');return;}
-  if(!v.ok)throw Error(v.message||'Save failed');
-  revision=v.revision;dirty=serial!==pending.serial;pending=null;
-  indicator(dirty?'Unsaved changes':'Synced to Google Sheets');
-  if(dirty)scheduleSave(300);
- }catch(err){indicator('Not synced - retry in Sync & backup');}
+  const v=await api('save',{state:pending.state,revision:pending.revision,requestId:pending.requestId},!!opts.keepalive);
+  if(v.ok){
+   confirmed=pending.state;ops=ops.slice(pending.count);revision=v.revision;pending=null;
+   conflictTries=0;retryDelay=2000;lastSaved=new Date();lastPull=Date.now();
+   if(ops.length)next=()=>scheduleSave(300);else setSync('saved');
+  }else if(v.code==='CONFLICT'){pending=null;next=merge;}
+  else if(v.code==='BUSY'){next=retryLater;}
+  else if(v.code==='AUTH'){pending=null;setSync('error','Key rejected');}
+  else if(v.code==='BAD_REQUEST'){pending=null;setSync('error','Save refused');}
+  else{next=retryLater;}
+ }catch(err){next=retryLater;}
  finally{inFlight=false;}
+ if(next)next();
+}
+/* Someone else saved first: take their version, replay our changes on top, save again. */
+async function merge(){
+ if(++conflictTries>4){conflictTries=0;setSync('error','Could not merge · tap to retry');return;}
+ inFlight=true;setSync('merging');
+ let ok=false;
+ try{
+  const v=await api('load');
+  if(v.ok){D=v.plan;confirmed=normalize(v.state);revision=v.revision;rebuild();lastPull=Date.now();ok=true;}
+ }catch(err){}
+ finally{inFlight=false;}
+ if(!ok){retryLater();return;}
+ if(!sheet.open)render();
+ flush();
+}
+/* Pick up changes made on another device. */
+async function pull(force){
+ if(!loggedIn||inFlight||pending)return;
+ if(!force&&Date.now()-lastPull<90000)return;
+ inFlight=true;if(force)setSync('merging');
+ try{
+  const v=await api('load');
+  if(v.ok){D=v.plan;confirmed=normalize(v.state);revision=v.revision;rebuild();lastPull=Date.now();if(!sheet.open)render();}
+ }catch(err){}
+ finally{inFlight=false;}
+ if(ops.length)scheduleSave(300);else if(force||syncState!=='error')setSync('saved');
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'){if(ops.length||pending)flush({keepalive:true});}
+ else pull();
+});
+window.addEventListener('pagehide',()=>{if(ops.length||pending)flush({keepalive:true});});
+window.addEventListener('online',()=>{if(ops.length||pending){retryDelay=2000;flush();}});
+setInterval(()=>{if(document.visibilityState==='visible')pull();},120000);
+
+/* ---------- sign in ---------- */
+function storedEndpoint(){try{return localStorage.getItem(ENDPOINT_STORE)||'';}catch(err){return '';}}
+function loginView(msg=''){
+ loggedIn=false;$('tabs').classList.add('hide');$('fab').classList.add('hide');$('title').textContent='Remodel HQ';setSync('off');
+ const preset=window.REMODEL_API_URL||'';
+ M.innerHTML=`<form id="loginForm" class="card login" autocomplete="on">
+  <h2>Sign in</h2>
+  <p class="muted">Paste the access key from cell B2 of the HQ Access tab in your spreadsheet.</p>
+  <label class="field ${preset?'hide':''}">Apps Script web app URL<input id="apiEndpoint" type="url" value="${e(preset||storedEndpoint())}" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+  <label class="field">Access key<input id="accessKey" type="password" autocomplete="current-password" required></label>
+  <label class="remember"><input id="rememberDevice" type="checkbox" checked> Remember this device</label>
+  <button class="btn primary big" type="submit">Connect</button>
+  <p id="loginError" class="error" role="alert">${e(msg)}</p>
+ </form>`;
 }
 async function connect(form){
- let url=form.querySelector('#apiEndpoint').value.trim(),key=form.querySelector('#accessKey').value.trim();
- const msg=$('loginError'),btn=form.querySelector('button');if(!isEndpoint(url)){msg.textContent='Paste the Google Apps Script /exec web app URL.';return;}
- if(key.length<32){msg.textContent='Use the full generated access key, not a short PIN.';return;}
- endpoint=url;secret=key;btn.disabled=true;msg.textContent='Loading project...';
- try{let v=await api('load');if(!v.ok)throw Error(v.message||'Access denied');D=v.plan;S={...base(),...v.state};revision=v.revision;loggedIn=true;dirty=false;conflicted=false;pending=null;serial=0;tab='home';
- try{localStorage.setItem('remodel-hq-endpoint',endpoint);}catch(e){}
- $('projectTitle').textContent=D.ui.title;$('projectSubtitle').textContent=D.ui.subtitle;indicator('Synced to Google Sheets');render();
- }catch(err){secret='';msg.textContent='Could not connect: '+err.message;btn.disabled=false;}
-}
-async function reloadCloud(){
- if(inFlight){alert('A save is in progress. Try again after it finishes.');return;}
- if(dirty&&!confirm('Discard unsynced edits and load the latest cloud version? Export a backup first if needed.'))return;
- clearTimeout(saveTimer);inFlight=true;const startSerial=serial;indicator('Refreshing...');
- try{let v=await api('load');if(!v.ok)throw Error(v.message);if(serial!==startSerial){conflicted=true;indicator('Conflict - export or reload');return;}D=v.plan;S={...base(),...v.state};revision=v.revision;dirty=false;conflicted=false;pending=null;serial=0;indicator('Synced to Google Sheets');render();}
- catch(err){indicator('Refresh failed');alert('Could not reload: '+err.message);}finally{inFlight=false;}
-}
-function signOut(){if(inFlight){alert('A save is in progress.');return;}if(dirty&&!confirm('Unsynced edits will be lost. Sign out anyway?'))return;clearTimeout(saveTimer);loggedIn=false;D=null;S=null;secret='';pending=null;dirty=false;conflicted=false;revision=null;loginView();}
-window.addEventListener('online',()=>{if(dirty&&!conflicted)flush();});
-window.addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue='';}});
-// Only login is available before authentication; app events are registered below.
-document.addEventListener('submit',ev=>{if(ev.target.id==='loginForm'){ev.preventDefault();connect(ev.target);}});
-document.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!loggedIn||!b)return;if(b.id==='syncNow'){if(conflicted){alert('Another device changed the project. Export unsynced work, then reload cloud.');return;}if(dirty)flush();else reloadCloud();}if(b.id==='reloadCloud')reloadCloud();if(b.id==='signOut')signOut();});
-function e(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function safeURL(v){return /^https?:\/\//i.test(v||'')?v:'';}
-function dollars(n){return Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
-function num(v){return Number.isFinite(Number(v))?Math.max(0,Number(v)):0;}
-function money(v){return v===''||v==null?'TBD':dollars(v)}
-function linkList(links){return (links||[]).filter(l=>safeURL(l.url)).map(l=>`<a href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${e(l.label||'Website')} ↗</a>`).join(' · ');}
-function choices(values,sel){return values.map(v=>`<option${v===sel?' selected':''}>${e(v)}</option>`).join('');}
-function selectPage(t,g){tab=t;if(g)filters[t]=g;render();window.scrollTo(0,0);}
-function allTasks(){return [...D.tasks,...S.customTasks]}
-function taskStats(list=allTasks()){return {done:list.filter(t=>S.done[t.id]).length,total:list.length}}
-function budgetRows(){return D.budget.map(([id,name,initial,rebate])=>{let x=S.budget[id]||{};return {id,name,target:x.target??initial,rebate:x.rebate??rebate,actual:x.actual??'',initial,originalRebate:rebate}})}
-function budgetStats(){let r=budgetRows();return {gross:r.reduce((a,x)=>a+num(x.target),0),rebate:r.reduce((a,x)=>a+(x.target==null||x.target===''?0:num(x.rebate)),0),actual:r.reduce((a,x)=>a+num(x.actual),0),unpriced:r.filter(x=>x.target==null||x.target==='').length}}
-function metric(label,value,hint=''){return `<div class="metric"><div class="label">${e(label)}</div><div class="value">${e(value)}</div><div class="hint">${e(hint)}</div></div>`}
-function progress(a,b){return `<div class="progress" aria-label="${a} of ${b} completed"><span style="width:${b?100*a/b:0}%"></span></div>`}
-function warning(t){return `<div class="warning">${t}</div>`}
-function blank(t){return `<div class="empty">${e(t)}</div>`}
-function audioNote(){return warning(e(D.ui.audioNote))}
-function groupStats(){let t=allTasks();return [...new Set(t.map(x=>x.group))].map(g=>[g,taskStats(t.filter(x=>x.group===g))]);}
-function navRender(){$('nav').innerHTML=tabs.map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}>${n}</button>`).join('')}
-function home(){let b=budgetStats(),t=taskStats();return `<div class="stickytitle"><h2>Project overview</h2><p class="sub">The important numbers, priorities and decisions in one place.</p></div><div class="metrics">${metric('Gross planned',dollars(b.gross),'Includes reserve; unpriced scopes excluded')}${metric('Projected net',dollars(b.gross-b.rebate),'After estimated rebates')}${metric('Actual paid',dollars(b.actual),'From your budget entries')}${metric('Checklist progress',`${t.done}/${t.total}`,'Tasks completed')}</div><div class="panel compact"><div class="between"><div><h3>Capture &amp; decide</h3><p class="muted">${openQuestions().length} owner questions · ${outstandingResearch()} open notes / research</p></div><button class="primary" data-tab="research">+ Quick add</button></div><div class="actions"><button class="secondary" data-tab="buy">Review selections</button><button class="secondary" data-tab="research">Needs your input</button></div></div><div class="panel hero"><img class="photo" src="${D.images.concept}" alt="Approved angled-footprint backyard rendering"><div><span class="pill green">Approved design · V5</span><h2 style="margin-top:10px">The backyard vision</h2><p>${e(D.ui.hero)}</p><button class="primary" data-tab="design">View approved design</button></div></div>${warning(e(D.ui.homeWarning))}<div class="grid"><div class="panel"><h3>Next calls & decisions</h3><div class="stack">${D.ui.nextCalls.map(([g,x])=>`<button class="projectbutton" data-group="${e(g)}" data-tab="tasks"><strong>${e(g)}</strong><br><span class="muted">${e(x)}</span></button>`).join('')}</div></div><div class="panel"><h3>Project checklist</h3>${groupStats().map(([g,x])=>`<div style="margin-bottom:12px"><div class="between"><button class="secondary" style="border:none;padding:2px 0;text-align:left" data-tab="tasks" data-group="${e(g)}">${e(g)}</button><span class="checkcount">${x.done}/${x.total}</span></div>${progress(x.done,x.total)}</div>`).join('')}</div></div><div class="panel"><h3>Owner notes</h3><textarea data-field="ownerNotes" placeholder="Add decisions, questions or things to discuss at the next site visit…">${e(S.notes)}</textarea><p class="muted">Changes sync automatically after a short pause. Check the status before closing.</p></div>`}
-function filtersUI(kind,groups){return `<div class="filters"><input type="search" aria-label="Search ${kind}" data-search="${kind}" value="${e(searches[kind])}" placeholder="Search ${kind}…"><select aria-label="Filter project" data-filter="${kind}">${choices(['All',...groups],filters[kind])}</select>${kind==='tasks'?`<select aria-label="Task status" id="taskMode">${choices(['Open','All tasks','Completed'],taskMode)}</select>`:''}</div>`}
-function filtered(items,kind){let s=searches[kind].toLowerCase().trim();return items.filter(x=>(filters[kind]==='All'||x.group===filters[kind])&&(!s||JSON.stringify(x).toLowerCase().includes(s)))}
-function taskView(){let a=allTasks(),t=taskStats(a),f=filtered(a,'tasks').filter(x=>taskMode==='All tasks'||(taskMode==='Completed'?S.done[x.id]:!S.done[x.id]));return `<h2>Work checklist</h2><p class="sub">${t.done} of ${t.total} tasks complete. Tap any checkbox; expand notes for site-visit details.</p>${progress(t.done,t.total)}${filtersUI('tasks',[...new Set(a.map(x=>x.group))])}<div class="stack" id="taskList">${f.length?f.map(x=>`<div class="item task ${S.done[x.id]?'done':''}"><input type="checkbox" id="${e(x.id)}" data-done="${e(x.id)}" ${S.done[x.id]?'checked':''}><div style="flex:1;min-width:0"><label for="${e(x.id)}"><span>${e(x.text)}</span></label><div class="muted" style="margin-top:5px">${e(x.group)}${x.page?' · Workbook p'+x.page:''}${x.target?' · Target '+e(x.target):''}</div><details class="noteblock"><summary class="muted">Notes${S.taskNotes[x.id]?' • saved':''}</summary><textarea data-task-note="${e(x.id)}" placeholder="Add contractor instructions or follow-up…">${e(S.taskNotes[x.id]||'')}</textarea></details></div></div>`).join(''):blank('No matching tasks.')}</div><div class="panel"><h3>Add a task</h3><form id="newTask" class="stack"><label class="field">Task<input name="text" required placeholder="e.g. Verify spa jet pump size"></label><label class="field">Project<select name="group">${choices([...new Set(a.map(x=>x.group))],filters.tasks==='All'?'Planning':filters.tasks)}</select></label><button class="primary" type="submit">Add task</button></form></div>`}
-function budgetView(){let b=budgetStats();return `<h2>Budget & actual costs</h2><p class="sub">${e(D.ui.budgetIntro)}</p><div class="metrics">${metric('Gross plan',dollars(b.gross))}${metric('Rebate estimate',dollars(b.rebate),'Not cash received')}${metric('Projected net',dollars(b.gross-b.rebate))}${metric('Paid to date',dollars(b.actual),'Actual outlays only')}</div>${warning('Use Actual paid for cumulative payments by project. Bid totals and shopping tracker costs are not automatically added here, to avoid double counting. Blank budgets mean unpriced; $0 is an explicit zero allowance. Seller credit is excluded.')}<div class="panel"><h3>Planning allowances</h3>${budgetRows().map(x=>`<div class="budgetrow"><div><strong>${e(x.name)}</strong><div class="muted">Current baseline: ${money(x.initial)}${x.originalRebate?' · Rebate '+dollars(x.originalRebate):''}${x.initial==null?' · Separate scope':''}</div></div>${[['target','Gross plan',x.target],['rebate','Est. rebate',x.rebate],['actual','Actual paid',x.actual]].map(([k,l,v])=>`<label class="field">${l}<input type="number" min="0" step="1" inputmode="decimal" placeholder="${k==='target'?'TBD':'0'}" data-budget="${e(x.id)}" data-k="${k}" value="${v==null?'':e(v)}"></label>`).join('')}</div>`).join('')}</div><p class="muted">${b.unpriced} projects currently have no allowance. Steam is an alternate: do not count both a full conventional conversion and full steam conversion without removing overlapping costs.</p>`}
-function contactView(){let a=filtered(D.contacts,'contacts');return `<h2>Contractor directory</h2><p class="sub">${D.contacts.length} source-listed contacts and bid candidates. Tap a phone number to call. Verify details, license, insurance and scope before hiring.</p>${filtersUI('contacts',[...new Set(D.contacts.map(x=>x.group))])}<div class="grid">${a.length?a.map(c=>{let x=S.contact[c.id]||{};return `<div class="contact"><div class="between"><h3>${e(c.name)}</h3><span class="pill">${e(c.group)}</span></div><p style="white-space:pre-line">${e(c.detail.split('\n').slice(1).join('\n')||c.detail)}</p><div class="actions">${c.phones.map(p=>`<a class="primary" href="tel:+1${p.replace(/-/g,'')}">Call ${p}</a>`).join('')}${linkList(c.links)}</div><label class="field" style="margin-top:10px">Contact status<select data-contact="${c.id}" data-k="status">${choices(['Not contacted','Called','Visit scheduled','Quote received','Not selected','Selected'],x.status||'Not contacted')}</select></label><label class="field" style="margin-top:7px">Follow-up notes<textarea data-contact="${c.id}" data-k="notes" placeholder="Date, questions, appointment…">${e(x.notes||'')}</textarea></label><button class="secondary" data-newbid="${e(c.id)}">Add bid</button></div>`}).join(''):blank('No matching contractors.')}</div>`}
-function bidsView(){let rows=budgetRows();return `<h2>Bid comparison</h2><p class="sub">Record competing offers without treating any offer as an approved contract.</p><div class="panel"><form id="newBid"><h3>Add a contractor quote</h3><div class="formrow"><label class="field">Contractor<input name="vendor" required placeholder="Company name"></label><label class="field">Project<select name="project">${rows.map(r=>`<option value="${r.id}">${e(r.name)}</option>`).join('')}</select></label><label class="field">Quote amount ($)<input name="amount" type="number" min="0" placeholder="If fixed price"></label></div><label class="field" style="margin:10px 0">Scope / exclusions<textarea name="notes" placeholder="Models, permits, warranty, exclusions and date"></textarea></label><button class="primary" type="submit">Save quote</button></form></div><div class="grid">${S.bids.length?S.bids.map(q=>{let r=rows.find(z=>z.id===q.project);let delta=q.amount!==''&&q.amount!=null&&r&&r.target!=null&&r.target!==''?num(q.amount)-num(r.target):null;return `<div class="quote"><div class="between"><h3>${e(q.vendor)}</h3><span class="pill">${e(q.status)}</span></div><p class="muted">${e(r?.name||q.project)} · Target ${money(r?.target)}</p><div class="quotegrid"><label class="field">Quote ($)<input type="number" min="0" data-bid="${e(q.id)}" data-k="amount" value="${e(q.amount)}" placeholder="Not fixed"></label><label class="field">Decision<select data-bid="${e(q.id)}" data-k="status">${choices(['Received','Negotiating','Accepted','Not selected'],q.status)}</select></label></div>${delta!=null?`<p class="smalltext ${delta>0?'over':''}">${dollars(Math.abs(delta))} ${delta>0?'above':'below'} project target (check equivalent scope).</p>`:''}<label class="field">Scope notes<textarea data-bid="${e(q.id)}" data-k="notes">${e(q.notes)}</textarea></label><button class="secondary danger" data-delbid="${e(q.id)}">Remove quote</button></div>`}).join(''):blank('No bids entered.')}</div><div class="panel"><h3>Pool comparison from V5</h3><p>${e(D.ui.poolComparison)}</p><button class="secondary" data-ref="19">View purchasing comparison</button></div>`}
-/* Decision records: a stable item ID is retained when the preferred model changes. */
-let expandedItem='', decisionFilter='Active', researchFilter='Open';
-const selectionStates=['Selected','Preferred candidate','Candidate','Alternate','Conditional','Superseded'];
-const checks=['Not checked','Meets goal','Concern','Not applicable'];
-function products(){return [...D.products,...(S.customProducts||[])].map(p=>({...p,...(S.decisions?.[p.id]?.current||{})}));}
-function itemById(id){return products().find(p=>p.id===id);}
-function record(id){return S.decisions[id]||(S.decisions[id]={alternatives:[],history:[],assessments:{},input:''});}
-function goals(p){return (D.goals?.[p.group]||[]).map(g=>({...g,...(S.goalEdits?.[p.group]?.[g.id]||{})}));}
-function unresolved(p){return !!p.ownerQuestion&&!S.decisions?.[p.id]?.input;}
-function openQuestions(){return products().filter(p=>p.selection!=='Superseded'&&unresolved(p));}
-function outstandingResearch(){return (S.captures||[]).filter(c=>c.status!=='Done').length+products().reduce((n,p)=>n+(S.decisions?.[p.id]?.alternatives||[]).filter(a=>a.status==='Research').length,0);}
-function field(label,name,value='',type='text',extra=''){return `<label class="field">${e(label)}<input name="${name}" type="${type}" value="${e(value)}" ${extra}></label>`;}
-function area(label,name,value='',placeholder=''){return `<label class="field">${e(label)}<textarea name="${name}" placeholder="${e(placeholder)}">${e(value)}</textarea></label>`;}
-function selectField(label,name,options,sel){return `<label class="field">${e(label)}<select name="${name}">${choices(options,sel)}</select></label>`;}
-function dateLabel(v){return v?new Date(v).toLocaleString():'';}
-function keyDate(){return new Date().toISOString();}
-function idNew(prefix){return prefix+'-'+requestId();}
-function itemOpts(id=''){return `<option value="">General project / no item</option>`+products().filter(p=>p.selection!=='Superseded').map(p=>`<option value="${e(p.id)}"${p.id===id?' selected':''}>${e(p.label)}</option>`).join('');}
-function goalMatrix(p,a={},prefix='g'){return `<div class="stack">${goals(p).map(g=>{let x=a[g.id]||{};return `<div class="goalrow"><div><strong>${e(g.label)}</strong><br><small>${e(g.priority)} priority</small></div><label class="field">Assessment<select name="${prefix}-${g.id}">${choices(checks,x.status||'Not checked')}</select></label><label class="field">Evidence / caveat<input name="${prefix}-note-${g.id}" value="${e(x.note||'')}" placeholder="Spec, measurement or source"></label></div>`}).join('')}</div>`;}
-function getAssessments(p,f,prefix='g'){let a={};goals(p).forEach(g=>{a[g.id]={status:String(f.get(prefix+'-'+g.id)||'Not checked'),note:String(f.get(prefix+'-note-'+g.id)||'').trim()}});return a;}
-function itemSummary(p){let r=S.decisions?.[p.id]||{},x=S.purchases[p.id]||{},n=(r.alternatives||[]).filter(a=>a.status==='Research').length,req=unresolved(p);return `<div class="item decisionCard"><div class="between"><span class="muted">${e(p.group)}${p.page?' · Workbook p'+p.page:''}</span><span class="pill">${e(p.selection||'Candidate')}</span></div><h3>${e(p.label)}</h3><div class="between"><strong>${e(p.price||'TBD')}</strong><small>${e(x.status||'Not ordered')}</small></div><p>${e(p.reason||'No reason recorded. Add your rationale before selecting.')}</p>${r.input?`<p class="callout"><strong>Your reasoning:</strong> ${e(r.input)}</p>`:''}<div class="actions"><button class="primary" data-openitem="${e(p.id)}">${expandedItem===p.id?'Close details':'Details & compare'}</button><button class="secondary" data-addalt="${e(p.id)}">+ Alternative${n?' ('+n+')':''}</button>${req?`<span class="pill attention">Owner input</span>`:''}</div>${expandedItem===p.id?itemDetails(p):''}</div>`;}
-function itemDetails(p){let r=S.decisions?.[p.id]||{},x=S.purchases[p.id]||{},alts=r.alternatives||[];return `<div class="decisionDetails"><p class="muted">Reason source: ${e(p.reasonSource||'Owner entry / source not supplied')}</p><p class="callout"><strong>Verify before buying</strong><br>${e(p.verify||'Record exact specifications, compatibility, warranty and installation conditions.')}</p><div class="linkline">${linkList(p.links)}</div>${p.ownerQuestion?`<form class="panel compact" data-decisionform="input" data-id="${e(p.id)}"><h3>Your input</h3><p>${e(p.ownerQuestion)}</p>${area('Your answer / decision','answer',r.input||'','Dictate or type your reasoning. Leave undecided if needed.')}<button class="primary" type="submit">Save answer</button></form>`:''}<details class="panel compact" id="edit-${e(p.id)}"><summary>Edit item and reasoning</summary><form class="stack" data-decisionform="edit" data-id="${e(p.id)}">${field('Product / selection','label',p.label,'text','required')}${field('Price reference (include basis: equipment or installed)','price',p.price||'TBD')}${field('Product website','url',p.links?.[0]?.url||'','url')}${selectField('Decision status','selection',selectionStates,p.selection||'Candidate')}${area('Why this was chosen','reason',p.reason||'')}${field('Source of reasoning','source',p.reasonSource||'')}${area('Still needs verification','verify',p.verify||'')}${area('Question for owner (optional)','question',p.ownerQuestion||'')}<button class="primary" type="submit">Save item</button></form></details><details class="panel compact"><summary>Goal checks · ${goals(p).length} criteria</summary><p class="muted">Inherited project goals; no automatic claims of compatibility or verified performance. Record evidence before marking a goal met.</p><form class="stack" data-decisionform="assess" data-id="${e(p.id)}">${goalMatrix(p,r.assessments||{})}<button class="primary" type="submit">Save goal checks</button></form></details><details class="panel compact" id="alt-${e(p.id)}"><summary>Add an alternative to research</summary><form class="stack" data-decisionform="alternative" data-id="${e(p.id)}">${field('Proposed model / approach','label','','text','required')}${field('Who suggested it','source')}${field('Price estimate (include basis)','price')}${field('Link','url','','url')}${area('Claim / why consider it','claim','','What is supposed to be better?')}${area('What to research','research','','Noise at equivalent output, fit, compatibility, warranty…')}<button class="primary" type="submit">Save for research</button></form></details>${(S.captures||[]).some(c=>c.item===p.id)?`<details class="panel compact"><summary>Related contractor notes and estimates</summary>${S.captures.filter(c=>c.item===p.id).map(c=>`<div class="callout"><small>${e(c.type)} · ${e(c.source)} · ${e(dateLabel(c.date))}</small><p>${e(c.note)}</p>${c.price?`<p>Unapproved estimate: ${e(c.price)}</p>`:''}</div>`).join('')}</details>`:''}${alts.length?`<h3>Alternatives · compare before replacing</h3>${alts.map(a=>altCard(p,a,r)).join('')}`:''}<details class="panel compact"><summary>Purchase and payment details</summary><div class="quotegrid"><label class="field">Purchase status<select data-buy="${e(p.id)}" data-k="status">${choices(['Not ordered','Price check','Ordered','Purchased','Not needed'],x.status||'Not ordered')}</select></label><label class="field">Actual paid ($)<input type="number" min="0" data-buy="${e(p.id)}" data-k="actual" value="${e(x.actual??'')}" placeholder="Not recorded"></label></div><label class="field">Notes<textarea data-buy="${e(p.id)}" data-k="notes">${e(x.notes||'')}</textarea></label><p class="muted">Actual purchase cost is tracked separately; enter category spending in Budget once, not twice.</p></details><details class="panel compact"><summary>Decision history (${(r.history||[]).length})</summary>${(r.history||[]).length?r.history.slice().reverse().map(h=>`<div class="callout"><small>${e(dateLabel(h.date))} · ${e(h.type)}</small><p><strong>${e(h.previous?.label||'')}</strong>${h.next?.label?' → '+e(h.next.label):''}</p><p>${e(h.reason||'')}</p>${h.previous?.reason?`<p class="muted">Previous rationale: ${e(h.previous.reason)}</p>`:''}${h.previous?.price?`<small>Previous price: ${e(h.previous.price)}</small>`:''}</div>`).join(''):'<p class="muted">No changes recorded yet. Original selection and source are shown above.</p>'}</details><div class="actions"><button class="secondary" data-brief="${e(p.id)}">Copy research brief</button><button class="secondary danger" data-archiveitem="${e(p.id)}">Archive item</button></div></div>`;}
-function altCard(p,a,r){return `<div class="panel compact"><div class="between"><strong>${e(a.label)}</strong><span class="pill">${e(a.status)}</span></div><p class="muted">${e(a.price||'Price not recorded')} · ${e(a.source||'Source not recorded')} · ${e(dateLabel(a.date))}</p><p>${e(a.claim||'No claim entered')}</p><div class="linkline">${linkList(a.url?[{url:a.url,label:'Alternative link'}]:[])}</div><details><summary>Compare & record research</summary><div class="comparebox"><div><small>Current selection</small><p><strong>${e(p.label)}</strong></p><p>${e(p.price||'TBD')}</p><p>${e(p.reason||'')}</p></div><div><small>Alternative</small><p><strong>${e(a.label)}</strong></p><p>${e(a.price||'TBD')}</p><p>${e(a.claim||'')}</p></div></div><form class="stack" data-decisionform="altresearch" data-id="${e(p.id)}" data-alt="${e(a.id)}">${field('Alternative name','label',a.label,'text','required')}${field('Price reference (same basis for comparison)','price',a.price||'')}${field('Link / evidence URL','url',a.url||'','url')}${field('Suggested by','source',a.source||'')}${area('Claim / rationale','claim',a.claim||'')}${area('Research findings and sources','research',a.research||'')}${goalMatrix(p,a.assessments||{})}${selectField('Research status','status',['Research','Reviewed','Rejected'],a.status==='Promoted'?'Reviewed':a.status||'Research')}<button type="submit" class="primary">Save findings</button></form></details>${a.status!=='Promoted'&&a.status!=='Rejected'?`<details><summary>Choose this alternative</summary><form class="stack" data-decisionform="promote" data-id="${e(p.id)}" data-alt="${e(a.id)}">${area('Why this is better for our goals (required)','reason','','State trade-offs and evidence, not just the contractor recommendation.')}${field('Price difference ($), only if comparable (optional)','delta','','number','step="0.01"')}${field('Remaining verification','verify',p.verify||'')}${warning('This replaces the preferred selection, preserves history and does not silently change the project budget. Review category allowance separately.')}<button class="primary" type="submit">Approve replacement</button></form></details>`:''}</div>`;}
-function buyView(){let all=products(),a=filtered(all,'buy').filter(p=>decisionFilter==='All'||(decisionFilter==='Needs input'?unresolved(p)&&p.selection!=='Superseded':decisionFilter==='Archived'?p.selection==='Superseded':p.selection!=='Superseded')),spent=Object.values(S.purchases).reduce((a,x)=>a+num(x.actual),0);return `<div class="between"><h2>Selections & shopping</h2><button class="secondary" data-tab="research">Research inbox</button></div><p class="sub">Reasons, alternatives and goal checks in one place. ${all.filter(p=>p.selection!=='Superseded').length} active entries; ${dollars(spent)} recorded purchase cost (separate from category budget).</p>${warning(e(D.ui.decisionNote||'Older baseline: update private seed to include current reasons.'))}${audioNote()}<div class="actions"><button class="primary" data-tab="research">${openQuestions().length} need your input</button><button class="secondary" id="addProduct">+ Add item</button></div><details class="panel compact" id="newProduct"><summary>Add a product or design decision</summary><form class="stack" data-decisionform="newproduct">${field('Product / decision','label','','text','required')}${selectField('Project','group',Object.keys(D.goals||{}),Object.keys(D.goals||{})[0])}${field('Reference price','price','TBD')}${field('Product website','url','','url')}${selectField('Status','selection',selectionStates,'Candidate')}${area('Why consider it','reason')}${field('Source / suggested by','source')}${area('What needs verification','verify')}${area('Question for owner (optional)','question')}<button class="primary" type="submit">Add to list</button></form></details>${filtersUI('buy',[...new Set(all.map(x=>x.group))])}<label class="field">Show<select id="decisionFilter">${choices(['Active','Needs input','Archived','All'],decisionFilter)}</select></label><div class="stack" style="margin-top:12px">${a.length?a.map(itemSummary).join(''):blank('No matching items.')}</div>`;}
-function researchView(){let qs=openQuestions(),entries=(S.captures||[]).filter(c=>researchFilter==='All'||(researchFilter==='Done'?c.status==='Done':c.status!=='Done'));let alternatives=products().flatMap(p=>(S.decisions?.[p.id]?.alternatives||[]).filter(a=>a.status==='Research').map(a=>({p,a})));return `<h2>Research & your input</h2><p class="sub">Capture now, investigate later. No capture changes a selected product or budget.</p><div class="grid"><div class="metric"><div class="label">Owner input needed</div><div class="value">${qs.length}</div></div><div class="metric"><div class="label">Open research / notes</div><div class="value">${outstandingResearch()}</div></div></div><div class="panel"><h3>Quick add</h3><form class="stack" data-decisionform="capture">${selectField('Type','type',['Contractor note','Research item','Verbal estimate','New idea','Follow-up'],'Contractor note')}${selectField('Project','group',['General',...Object.keys(D.goals||{})],'General')}<label class="field">Related item (optional)<select name="item">${itemOpts()}</select></label>${field('Contractor / source','source')}${area('What did you learn?','note','','Use iPhone dictation or type a short note.')}${field('Estimate or price range (optional; specify installed/equipment)','price')}${area('What needs researching or confirming?','next')}<button class="primary" type="submit">Save note / estimate</button></form></div><h3 class="sectionTitle">Needs your input</h3>${qs.length?qs.map(p=>`<div class="panel compact"><h3>${e(p.label)}</h3><p>${e(p.ownerQuestion)}</p><form class="stack" data-decisionform="input" data-id="${e(p.id)}">${area('Your answer','answer','','Type or dictate; you can answer later.')}<button class="primary" type="submit">Save answer</button></form></div>`).join(''):blank('No unanswered owner questions. Technical verification still remains where noted.')}<h3 class="sectionTitle">Alternatives to research</h3>${alternatives.length?alternatives.map(({p,a})=>`<div class="panel compact"><strong>${e(a.label)}</strong><p class="muted">For ${e(p.label)}</p><p>${e(a.claim||'')}</p><button class="secondary" data-openfromresearch="${e(p.id)}">Compare models</button></div>`).join(''):blank('No alternatives added yet. Use + Alternative on a selection.')}<h3 class="sectionTitle">Meeting notes, estimates & ideas</h3><label class="field">Show<select id="researchFilter">${choices(['Open','Done','All'],researchFilter)}</select></label>${entries.length?entries.slice().reverse().map(c=>`<div class="panel compact"><div class="between"><span class="pill">${e(c.type)}</span><small>${e(dateLabel(c.date))}</small></div><h3>${e(c.source||c.group)}</h3><p>${e(c.note)}</p>${c.price?`<p><strong>Estimate: ${e(c.price)}</strong> · not approved</p>`:''}${c.next?`<p class="callout">Next: ${e(c.next)}</p>`:''}${c.item&&itemById(c.item)?`<button class="secondary" data-openfromresearch="${e(c.item)}">Related selection</button>`:''}<button class="secondary" data-capturedone="${e(c.id)}">${c.status==='Done'?'Reopen':'Mark reviewed'}</button></div>`).join(''):blank('No captured notes in this view.')}<details class="panel"><summary>Project goals</summary><p class="muted">Edit priorities here. Product and alternative comparisons inherit these goals.</p>${Object.entries(D.goals||{}).map(([group,gs])=>`<form class="stack panel compact" data-decisionform="goals" data-group="${e(group)}"><h3>${e(group)}</h3>${gs.map(g=>{let x=S.goalEdits?.[group]?.[g.id]||g;return `${field('Goal','label-'+g.id,x.label)}${selectField('Priority','priority-'+g.id,['Very high','High','Medium','Low'],x.priority)}`}).join('')}<button class="secondary" type="submit">Save goals</button></form>`).join('')}</details>`;}
-function researchBrief(p){let r=S.decisions?.[p.id]||{};return ['Research for '+p.group, 'Current: '+p.label, 'Price reference: '+p.price, 'Why: '+p.reason,'Source: '+p.reasonSource,'Verify: '+p.verify,'Goals: '+goals(p).map(g=>g.label+' ('+g.priority+')').join('; '),'Owner input: '+(r.input||p.ownerQuestion||'None'),'Alternatives: '+JSON.stringify(r.alternatives||[],null,2),'Related meeting notes: '+JSON.stringify((S.captures||[]).filter(c=>c.item===p.id),null,2),'Compare exact models, verify manufacturer specifications, equivalent installed costs and warranty. Distinguish claims from verified facts. Do not change the selection automatically.'].join('\n\n');}
-function recordHistory(r,type,previous,next,reason){r.history=r.history||[];r.history.push({date:keyDate(),type,previous,next,reason});}
-function coreSnapshot(p){return {label:p.label,price:p.price,reason:p.reason,reasonSource:p.reasonSource,selection:p.selection,verify:p.verify,ownerQuestion:p.ownerQuestion,links:p.links};}
-function openProduct(id,alt=false){tab='buy';filters.buy='All';searches.buy='';decisionFilter='All';expandedItem=id;render();if(alt){let el=$('alt-'+id);if(el){el.open=true;el.scrollIntoView({block:'center'});el.querySelector('input')?.focus();}}else {let el=$('edit-'+id);if(el)el.closest('.decisionCard').scrollIntoView({block:'start'});}}
-function readF(f,key){return String(f.get(key)||'').trim();}
-function submitDecision(ev){let form=ev.target,t=form.dataset.decisionform;if(!t||!loggedIn)return;ev.preventDefault();let f=new FormData(form),id=form.dataset.id,p=id?itemById(id):null,r=id?record(id):null,a=form.dataset.alt?r?.alternatives?.find(x=>x.id===form.dataset.alt):null;let read=k=>readF(f,k);let url=read('url');if(url&&!safeURL(url)){alert('Enter a valid http or https website.');return;}
- if(t==='input'){if(!read('answer')){alert('Enter an answer, or leave this question open.');return;}r.input=read('answer');r.inputDate=keyDate();recordHistory(r,'Owner input',coreSnapshot(p),null,r.input);}
- else if(t==='edit'){let q=read('question'),next={label:read('label'),price:read('price')||'TBD',links:url?[{url,label:'Product website'}]:[],selection:read('selection'),reason:read('reason'),reasonSource:read('source'),verify:read('verify'),ownerQuestion:q};if(!next.label)return;if(next.label!==p.label&&!next.reason){alert('Enter the reason for changing this item.');return;}if(q!==p.ownerQuestion)r.input='';recordHistory(r,'Edited selection',coreSnapshot(p),next,'Owner edited item and rationale');r.current={...r.current,...next};}
- else if(t==='newproduct'){if(!read('label'))return;S.customProducts.push({id:idNew('product'),label:read('label'),price:read('price')||'TBD',group:read('group')||'General',page:null,links:url?[{url,label:'Product website'}]:[],reason:read('reason'),reasonSource:read('source')||'Owner entry',verify:read('verify'),selection:read('selection'),ownerQuestion:read('question')||(!read('reason')?'What is the reason for selecting or considering this item?':'')});filters.buy='All';searches.buy='';decisionFilter='Active';}
- else if(t==='assess'){r.assessments=getAssessments(p,f);}
- else if(t==='alternative'){if(!read('label'))return;r.alternatives=r.alternatives||[];r.alternatives.push({id:idNew('alt'),date:keyDate(),label:read('label'),price:read('price'),source:read('source'),url,claim:read('claim'),research:read('research'),status:'Research',assessments:{}});}
- else if(t==='altresearch'&&a){if(!read('label'))return;Object.assign(a,{label:read('label'),price:read('price'),url,source:read('source'),claim:read('claim'),research:read('research'),status:read('status'),assessments:getAssessments(p,f),updated:keyDate()});}
- else if(t==='promote'&&a){let reason=read('reason');if(!reason){alert('Explain why the replacement is better before approving it.');return;}let st=S.purchases[id]?.status;if(st==='Ordered'||st==='Purchased'){alert('This item is already ordered or purchased. Add a separate new item instead so payment and purchase history remain intact.');return;}if(a.status==='Promoted'||a.status==='Rejected'){alert('Choose an active alternative.');return;}let next={label:a.label,price:a.price||'TBD',reason,reasonSource:'Owner replacement decision; '+(a.source||'source not recorded')+(a.research?' | '+a.research:''),links:a.url?[{url:a.url,label:'Product website'}]:[],selection:'Selected',verify:read('verify'),ownerQuestion:''};recordHistory(r,'Replaced',coreSnapshot(p),next,reason+(read('delta')?' | Owner-entered comparable price difference: $'+read('delta'):' | Price difference not established'));r.current={...r.current,...next};r.assessments=a.assessments||{};r.input='';a.status='Promoted';a.promoted=keyDate();}
- else if(t==='capture'){if(!read('note')&&!read('price')&&!read('next')){alert('Add a note, estimate or research question.');return;}S.captures.push({id:idNew('note'),date:keyDate(),type:read('type'),group:read('group'),item:read('item'),source:read('source'),note:read('note'),price:read('price'),next:read('next'),status:'Open'});}
- else if(t==='goals'){let group=form.dataset.group;S.goalEdits[group]={};(D.goals[group]||[]).forEach(g=>{S.goalEdits[group][g.id]={label:read('label-'+g.id)||g.label,priority:read('priority-'+g.id)||g.priority}});}
- else return;save();render();}
-document.addEventListener('submit',submitDecision);
-document.addEventListener('change',ev=>{if(!loggedIn)return;if(ev.target.id==='decisionFilter'){decisionFilter=ev.target.value;render();}if(ev.target.id==='researchFilter'){researchFilter=ev.target.value;render();}});
-document.addEventListener('click',async ev=>{if(!loggedIn)return;let b=ev.target.closest('button');if(!b)return;let d=b.dataset;if(d.openitem){let id=d.openitem;expandedItem=expandedItem===id?'':id;render();return;}if(d.addalt){openProduct(d.addalt,true);return;}if(d.openfromresearch){openProduct(d.openfromresearch);return;}if(b.id==='addProduct'){$('newProduct').open=true;$('newProduct').scrollIntoView({block:'center'});return;}if(d.capturedone){let c=S.captures.find(x=>x.id===d.capturedone);if(c){c.status=c.status==='Done'?'Open':'Done';save();render();}return;}if(d.archiveitem){let p=itemById(d.archiveitem);if(p&&confirm('Archive this selection? Its history and recorded purchase details will be retained.')){let r=record(p.id);recordHistory(r,'Archived',coreSnapshot(p),null,'Owner archived this item');r.current={...r.current,selection:'Superseded'};save();render();}return;}if(d.brief){let p=itemById(d.brief);if(p){let v=researchBrief(p);try{await navigator.clipboard.writeText(v);alert('Research brief copied. Paste it into ChatGPT.');}catch(err){download('Research_brief.txt',v,'text/plain');}}}});
-
-function designView(){let s=D.sections.find(x=>x.page===20);return `<h2>Approved backyard concept</h2><p class="sub">Use this image for contractor discussions. Not an engineered or dimensioned plan.</p><div class="panel"><img class="photo" src="${D.images.concept}" alt="Official approved angled pool design"><p class="imagecap">Approved V5 visual reference • maintain the original angled pool perimeter wherever feasible.</p><h3>Design requirements</h3>${s.blocks.filter(b=>b.kind==='p'&&b.text.startsWith('☐')).map(b=>`<p class="callout">${e(b.text.replace(/^☐\s*/,''))}</p>`).join('')}${warning('The pictured grill is not in the requested scope. Verify automatic cover track geometry, actual dimensions, structure, service clearance, airflow and safe gas heater exhaust before construction.')}</div><div class="panel"><h3>Original pool photograph</h3><img class="photo" src="${D.images.existing}" alt="Existing pool with angled left edge"><p class="imagecap">Actual perimeter reference, not a measured plan.</p></div><div class="actions"><button class="primary" data-ref="13">Contractor scope</button><button class="secondary" data-ref="14">Itemized bid form</button><button class="secondary" data-ref="8">Cover & equipment pad</button></div>`}
-function contentCell(c){return `${e(c.text)}${c.links.length?`<div class="linkline">${linkList(c.links)}</div>`:''}`}
-function reference(){let q=searches.reference.toLowerCase().trim(),sections=D.sections.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));return `<h2>Full workbook reference</h2><p class="sub">All 20 sections, searchable and expandable. Project data is loaded after access-key authentication.</p><div class="filters"><input type="search" data-search="reference" placeholder="Search the original workbook…" value="${e(searches.reference)}" aria-label="Search workbook"></div><div class="stack">${sections.length?sections.map(s=>`<details class="panel details" id="ref-${s.page}" ${q?'open':''}><summary><span><span class="muted">${String(s.page).padStart(2,'0')} · </span>${e(s.title)}</span></summary>${s.page===7||s.page===20?`<img class="photo" src="${D.images.concept}" alt="Approved pool concept">`:''}${s.blocks.map(b=>b.kind==='p'?`<p class="text">${e(b.text)}${b.links.length?`<span class="linkline">${linkList(b.links)}</span>`:''}</p>`:`<div class="tablewrap"><table><thead><tr>${b.rows[0].map(c=>`<th>${contentCell(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${contentCell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</details>`).join(''):blank('No matching workbook sections.')}</div>`}
-function settings(){return `<h2>Sync & backup</h2><div class="panel"><h3>Google Sheets synchronization</h3><p>Edits save to your private project spreadsheet. The GitHub site contains no private workbook data. Changes from a second device are protected by revision checks, not silently overwritten.</p><p class="muted">Cloud revision: ${e(revision)}. Use Sync now to retry failed saves or refresh when no local edits are pending.</p><div class="actions"><button class="primary" id="syncNow">Sync now</button><button class="secondary" id="reloadCloud">Reload latest cloud data</button><button class="secondary" id="signOut">Sign out</button></div>${conflicted?warning('Another device saved newer data. Export your pending edits, then reload cloud before continuing.'):''}</div><div class="panel"><h3>Back up your data</h3><div class="actions"><button class="primary" id="export">Export backup (JSON)</button><button class="secondary" id="import">Restore backup</button><button class="secondary" id="exportCsv">Export budget CSV</button></div><p class="muted">Restore replaces the editable cloud state on the next successful sync. It does not change the original project plan. A backup contains private data; store it securely.</p></div><div class="panel"><h3>Use it on your phone</h3><p>Open the GitHub Pages site in Safari, choose Share, then Add to Home Screen. Use the same project access key on each device. This version needs an internet connection for loading and syncing. Export unsaved edits if a connection fails before you close the page.</p></div><div class="panel"><h3>Source & scope</h3><p>${e(D.ui.source)}</p></div>`}
-const views={home,tasks:taskView,budget:budgetView,contacts:contactView,bids:bidsView,buy:buyView,design:designView,reference,settings,research:researchView};
-function render(){navRender();let shortcuts=`<div class="actions projectlinks"><button class="secondary" data-tab="buy">Selections</button><button class="secondary" data-tab="design">Design</button><button class="secondary" data-tab="bids">Bids</button><button class="secondary" data-tab="reference">Workbook</button><button class="secondary" data-tab="settings">Sync &amp; backup</button></div>`;M.innerHTML=(tab==='home'||tab==='tasks'||tab==='contacts'?shortcuts:'')+views[tab]()+`<div class="footer">REMODEL HQ · Private owner reference · Source: V5 master workbook · Estimates subject to verification.</div>`}
-function updateNested(obj,id,k,v){if(!obj[id])obj[id]={};obj[id][k]=v;save()}
-function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function openRef(i){tab='reference';searches.reference='';render();let el=$('ref-'+i);if(el){el.open=true;el.scrollIntoView({block:'start'});}}
-function addQuote(v){S.bids.push({id:'q'+Date.now()+Math.random().toString(16).slice(2),vendor:v.vendor,project:v.project,amount:v.amount,notes:v.notes,status:'Received'});save();selectPage('bids')}
-const projectMap={'Sewer & plumbing':'plumbing','HVAC & attic':'hvac','Doors & garage':'doors','General repairs':'gc','Termites & fireplaces':'pest','Pool & backyard':'pool','Closets':'closets','Shower & cabinetry':'shower','Audio':'audio'};
-document.addEventListener('click',ev=>{if(!loggedIn)return;let b=ev.target.closest('button');if(!b)return;if(b.dataset.tab){selectPage(b.dataset.tab,b.dataset.group);return}if(b.dataset.ref){openRef(Number(b.dataset.ref));return}if(b.dataset.newbid){let c=D.contacts.find(x=>x.id===b.dataset.newbid);tab='bids';render();let f=$('newBid');f.vendor.value=c.name;f.project.value=/sewer/i.test(c.detail)?'sewer':/chimney|fireplace/i.test(c.detail)?'chimney':projectMap[c.group]||'gc';f.vendor.focus();window.scrollTo(0,0);return}if(b.dataset.delbid){if(confirm('Remove this quote?')){S.bids=S.bids.filter(q=>q.id!==b.dataset.delbid);save();render()}return}if(b.id==='export')download('Remodel_HQ_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,2),'application/json');if(b.id==='import')$('importFile').click();if(b.id==='exportCsv'){let csv=[['Project','Gross allowance','Estimated rebate','Actual paid'],...budgetRows().map(x=>[x.name,x.target??'',x.rebate,x.actual])].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');download('Remodel_HQ_budget.csv',csv,'text/csv')}});
-document.addEventListener('change',ev=>{if(!loggedIn)return;let t=ev.target,d=t.dataset;if(d.filter){filters[d.filter]=t.value;render();return}if(t.id==='taskMode'){taskMode=t.value;render();return}if(d.done){S.done[d.done]=t.checked;save();render();return}if(d.budget){updateNested(S.budget,d.budget,d.k,t.value===''?'':num(t.value));render();return}if(d.contact){updateNested(S.contact,d.contact,d.k,t.value);if(d.k==='status')render();return}if(d.buy){updateNested(S.purchases,d.buy,d.k,d.k==='actual'?(t.value===''?'':num(t.value)):t.value);if(d.k!=='notes')render();return}if(d.bid){let q=S.bids.find(x=>x.id===d.bid);if(q){q[d.k]=d.k==='amount'?(t.value===''?'':num(t.value)):t.value;save();if(d.k!=='notes')render()}}});
-document.addEventListener('input',ev=>{if(!loggedIn)return;let t=ev.target,d=t.dataset;if(d.search){searches[d.search]=t.value;let pos=t.selectionStart;render();let next=M.querySelector(`[data-search="${d.search}"]`);if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch(e){}}return}if(d.field==='ownerNotes'){S.notes=t.value;save()}if(d.taskNote){S.taskNotes[d.taskNote]=t.value;save()}if(d.contact&&d.k==='notes')updateNested(S.contact,d.contact,'notes',t.value);if(d.buy&&d.k==='notes')updateNested(S.purchases,d.buy,'notes',t.value);if(d.bid&&d.k==='notes'){let q=S.bids.find(x=>x.id===d.bid);if(q){q.notes=t.value;save()}}});
-document.addEventListener('submit',ev=>{if(!loggedIn)return;if(ev.target.id==='newBid'){ev.preventDefault();let f=new FormData(ev.target);addQuote({vendor:f.get('vendor').trim(),project:f.get('project'),amount:f.get('amount')===''?'':num(f.get('amount')),notes:f.get('notes')})}if(ev.target.id==='newTask'){ev.preventDefault();let f=new FormData(ev.target);S.customTasks.push({id:'u'+Date.now(),text:f.get('text').trim(),group:f.get('group'),page:null,target:''});filters.tasks='All';taskMode='Open';save();render()}});
-$('importFile').addEventListener('change',async ev=>{if(!loggedIn)return;let file=ev.target.files[0];if(!file)return;try{let v=JSON.parse(await file.text());if(v.v!==1||!v.done||!v.budget||!Array.isArray(v.bids)||!Array.isArray(v.customTasks))throw Error('Not a valid backup');if(confirm('Replace the current cloud working state with this backup on next sync?')){S={...base(),...v};save();render();indicator('Backup loaded - waiting for sync')}}catch(e){alert('Could not restore this backup. Check that it is an Remodel HQ JSON export.')}ev.target.value=''});loginView();
-</script></body></html>
-</script>
-
-<script>
-(() => {
-  const storageKey = 'remodel-hq-remembered:' +
-    location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
-
-  function forgetDevice() {
-    try {
-      localStorage.removeItem(storageKey);
-    } catch (err) {}
+ const url=form.querySelector('#apiEndpoint').value.trim();
+ const key=form.querySelector('#accessKey').value.trim();
+ const remember=!!form.querySelector('#rememberDevice')?.checked;
+ const msg=form.querySelector('#loginError'), btn=form.querySelector('button[type=submit]');
+ if(!isEndpoint(url)){msg.textContent='The Apps Script URL is missing or not a /exec link.';return false;}
+ if(key.length<32){msg.textContent='Paste the full access key from cell B2 of HQ Access.';return false;}
+ endpoint=url;secret=key;btn.disabled=true;msg.textContent='Connecting…';
+ try{
+  const v=await api('load');
+  if(!v.ok){
+   if(v.code==='AUTH'){try{localStorage.removeItem(STORE);}catch(err){}throw Error('That key was not accepted. It may have been replaced. Copy the current one from HQ Access.');}
+   throw Error(v.message||'Could not load the project.');
   }
+  D=v.plan;confirmed=normalize(v.state);revision=v.revision;ops=[];pending=null;rebuild();
+  loggedIn=true;lastPull=Date.now();conflictTries=0;retryDelay=2000;
+  try{localStorage.setItem(ENDPOINT_STORE,url);if(remember)localStorage.setItem(STORE,JSON.stringify({url,key}));else localStorage.removeItem(STORE);}catch(err){}
+  $('title').textContent=(D.ui&&D.ui.title)||'Remodel HQ';
+  $('tabs').classList.remove('hide');setSync('saved');render();return true;
+ }catch(err){
+  secret='';btn.disabled=false;msg.textContent=err.name==='AbortError'?'The server took too long. Try again.':err.message;return false;
+ }
+}
+function signOut(){
+ if((ops.length||pending)&&!confirm('Some changes have not reached the cloud yet. Sign out anyway and lose them?'))return;
+ clearTimeout(saveTimer);clearTimeout(retryTimer);
+ try{localStorage.removeItem(STORE);}catch(err){}
+ D=null;S=null;confirmed=null;ops=[];pending=null;secret='';revision=null;
+ if(sheet.open)sheet.close();
+ loginView();
+}
 
-  function addRememberOption() {
-    const form = document.getElementById('loginForm');
+/* ---------- data views ---------- */
+function allTasks(){return [...(D.tasks||[]),...S.customTasks];}
+function taskGroups(){return uniq(allTasks().map(t=>t.group));}
+function contacts(){return D.contacts||[];}
+function detailText(c){const d=String(c.detail||'');return d.split('\n').slice(1).join('\n')||d;}
+function bidsFor(c){return S.bids.filter(b=>b.contactId===c.id||(!b.contactId&&norm(b.vendor)===norm(c.name)));}
+function projectName(id){const r=(D.budget||[]).find(x=>x[0]===id);return r?r[1]:(id||'Other');}
+function guessProject(c){const d=String(c.detail||'');if(/sewer/i.test(d))return 'sewer';if(/chimney|fireplace/i.test(d))return 'chimney';const p=PROJECT_MAP[c.group];return (D.budget||[]).some(r=>r[0]===p)?p:((D.budget||[])[0]||[])[0];}
+function products(){return [...(D.products||[]),...S.customProducts].map(p=>({...p,...((S.decisions[p.id]||{}).current||{})})).filter(p=>p.selection!=='Superseded');}
+function buyStatus(p){return (S.purchases[p.id]||{}).status||'Not ordered';}
+function needsInput(p){return !!p.ownerQuestion&&!(S.decisions[p.id]||{}).input;}
+const SEL_FILTERS={'To order':p=>['Not ordered','Price check'].includes(buyStatus(p)),'Ordered':p=>buyStatus(p)==='Ordered','Done':p=>['Purchased','Not needed'].includes(buyStatus(p)),'Needs input':needsInput,'All':()=>true};
+function rec(s,id){const r=s.decisions[id]||(s.decisions[id]={alternatives:[],history:[],assessments:{},input:''});if(!Array.isArray(r.history))r.history=[];return r;}
 
-    if (!form || document.getElementById('rememberDevice')) return;
+function render(){
+ if(!loggedIn)return;
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-tab="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}>${ICON[k]}<span>${n}</span></button>`).join('');
+ M.innerHTML=({tasks:tasksView,people:peopleView,picks:picksView,more:moreView})[tab]();
+ $('fab').classList.toggle('hide',tab==='more');
+ $('fab').setAttribute('aria-label',tab==='tasks'?'Add task':tab==='people'?'Add bid':'Add item');
+}
+function renderList(){const l=$('list');if(!l)return;l.innerHTML=({tasks:taskList,people:()=>ui.conMode==='Bids'?bidList():contactList(),picks:pickList})[tab]();}
 
-    const label = document.createElement('label');
-    label.style.cssText = 'display:flex;gap:8px;align-items:center;margin:16px 0';
+/* Tasks */
+function tasksView(){
+ const all=allTasks(),done=all.filter(t=>S.done[t.id]).length;
+ return `<div class="pagehead"><h2>Tasks</h2><span class="muted">${done} of ${all.length} done</span></div>${bar(done,all.length)}
+ ${seg('taskMode',['Open','Done','All'],ui.taskMode)}
+ <input class="search" type="search" data-q="taskQ" placeholder="Search tasks and notes" value="${e(ui.taskQ)}" aria-label="Search tasks">
+ <div id="list">${taskList()}</div>`;
+}
+function taskList(){
+ const q=ui.taskQ.trim().toLowerCase(),all=allTasks();
+ const html=taskGroups().map(g=>{
+  const ts=all.filter(t=>t.group===g),d=ts.filter(t=>S.done[t.id]).length;
+  const shown=ts.filter(t=>(ui.taskMode==='All'||(ui.taskMode==='Done'?S.done[t.id]:!S.done[t.id]))&&(!q||(t.text+' '+(S.taskNotes[t.id]||'')).toLowerCase().includes(q)));
+  if(!shown.length)return '';
+  const open=q?true:!!ui.open[g];
+  return `<section class="card"><button type="button" class="grouphead" data-toggle="${e(g)}" aria-expanded="${open}"><span class="gname">${e(g)}</span><span class="gcount">${d}/${ts.length}</span><span class="chev"></span></button><div class="minibar"><span style="width:${ts.length?Math.round(100*d/ts.length):0}%"></span></div>${open?`<div class="rows">${shown.map(taskRow).join('')}</div>`:''}</section>`;
+ }).join('');
+ return html||`<p class="empty">${q?'No matching tasks.':ui.taskMode==='Open'?'Everything is done. Nice.':'Nothing here yet.'}</p>`;
+}
+function taskRow(t){const d=!!S.done[t.id],n=S.taskNotes[t.id];return `<div class="row ${d?'done':''}"><button type="button" class="check" data-done="${e(t.id)}" aria-pressed="${d}" aria-label="${d?'Mark not done':'Mark done'}"></button><button type="button" class="rowmain" data-task="${e(t.id)}"><span class="rtext">${e(t.text)}</span>${n?`<span class="rnote">${e(n)}</span>`:''}</button></div>`;}
+function toggleDone(id,btn){
+ const v=!S.done[id];
+ act(s=>{s.done[id]=v;},{rerender:false});
+ const row=btn.closest('.row');row.classList.toggle('done',v);btn.setAttribute('aria-pressed',v);
+ clearTimeout(toggleTimer);toggleTimer=setTimeout(()=>{if(tab==='tasks'&&!sheet.open)render();},900);
+}
+function taskSheet(id){
+ const t=allTasks().find(x=>x.id===id);if(!t)return;
+ const custom=S.customTasks.some(x=>x.id===id),d=!!S.done[id];
+ openSheet(`${head(t.text)}<p class="muted">${e(t.group)}${t.page?' · Workbook p'+e(t.page):''}${t.target?' · Target '+e(t.target):''}</p>
+ <button type="button" class="btn ${d?'':'primary'} big" data-sheetdone="${e(id)}">${d?'Mark not done':'Mark done'}</button>
+ <label class="field">Notes<textarea data-tasknote="${e(id)}" rows="5" placeholder="Instructions, follow-ups, measurements…">${e(S.taskNotes[id]||'')}</textarea></label>
+ ${custom?`<button type="button" class="btn danger" data-deltask="${e(id)}">Delete task</button>`:''}`);
+}
+function addTaskSheet(){
+ const gs=taskGroups(),def=ui.lastGroup&&gs.includes(ui.lastGroup)?ui.lastGroup:gs[0];
+ openSheet(`<form id="addTask">${head('New task')}
+ <label class="field">Task<input name="text" required placeholder="e.g. Confirm spa pump size" autocomplete="off"></label>
+ <label class="field">Project<select name="group">${gs.map(g=>`<option ${g===def?'selected':''}>${e(g)}</option>`).join('')}</select></label>
+ <button class="btn primary big" type="submit">Add task</button></form>`);
+}
 
-    label.innerHTML = `
-      <input type="checkbox" id="rememberDevice">
-      Remember this device
-    `;
+/* Contractors & bids */
+function peopleView(){
+ const groups=uniq(contacts().map(c=>c.group));
+ return `<div class="pagehead"><h2>Contractors</h2><span class="muted">${S.bids.length} bid${S.bids.length===1?'':'s'}</span></div>
+ ${seg('conMode',['Contractors','Bids'],ui.conMode)}
+ ${ui.conMode==='Contractors'?`<input class="search" type="search" data-q="conQ" placeholder="Search name, trade or notes" value="${e(ui.conQ)}" aria-label="Search contractors"><div class="chips">${['All',...groups].map(g=>`<button type="button" class="chip ${ui.conGroup===g?'on':''}" data-congroup="${e(g)}">${e(g)}</button>`).join('')}</div>`:''}
+ <div id="list">${ui.conMode==='Bids'?bidList():contactList()}</div>`;
+}
+function contactList(){
+ const q=ui.conQ.trim().toLowerCase();
+ const list=contacts().filter(c=>(ui.conGroup==='All'||c.group===ui.conGroup)&&(!q||[c.name,c.group,c.detail,(S.contact[c.id]||{}).notes].join(' ').toLowerCase().includes(q)));
+ return list.length?`<div class="cards">${list.map(contactCard).join('')}</div>`:'<p class="empty">No matching contractors.</p>';
+}
+function contactCard(c){
+ const x=S.contact[c.id]||{},st=x.status||'Not contacted',bs=bidsFor(c);
+ return `<div class="card person"><button type="button" class="cardmain" data-contact="${e(c.id)}"><span class="between"><strong>${e(c.name)}</strong>${pill(st)}</span><span class="muted">${e(c.group)}${bs.length?` · ${bs.length} bid${bs.length>1?'s':''}`:''}</span>${x.notes?`<span class="rnote">${e(x.notes)}</span>`:''}</button>${(c.phones||[]).length?`<a class="call" href="${tel(c.phones[0])}" aria-label="Call ${e(c.name)}">${ICON.phone}</a>`:''}</div>`;
+}
+function bidRow(b,showProject){
+ return `<button type="button" class="row" data-bid="${e(b.id)}"><span class="rowmain"><span class="rtext">${e(showProject?projectName(b.project):b.vendor)}</span><span class="rnote">${isNum(b.amount)?money(b.amount):'No fixed price'}${b.low?' · Lowest':''}${b.notes?' · '+e(b.notes):''}</span></span>${pill(b.status||'Received')}</button>`;
+}
+function bidList(){
+ if(!S.bids.length)return '<p class="empty">No bids yet. Tap + to add one.</p>';
+ return uniq(S.bids.map(b=>b.project)).map(pid=>{
+  const bs=S.bids.filter(b=>b.project===pid).slice().sort((a,b)=>(isNum(a.amount)?+a.amount:Infinity)-(isNum(b.amount)?+b.amount:Infinity));
+  const priced=bs.filter(b=>isNum(b.amount)&&b.status!=='Not selected');
+  const low=priced.length>1?Math.min(...priced.map(b=>+b.amount)):null;
+  return `<section class="card"><div class="grouptitle">${e(projectName(pid))}</div><div class="rows">${bs.map(b=>bidRow({...b,low:low!=null&&isNum(b.amount)&&+b.amount===low&&b.status!=='Not selected'})).join('')}</div></section>`;
+ }).join('');
+}
+function contactSheet(id){
+ const c=contacts().find(x=>x.id===id);if(!c)return;
+ const x=S.contact[id]||{},st=x.status||'Not contacted',bs=bidsFor(c);
+ openSheet(`${head(c.name)}<p class="muted">${e(c.group)}</p><p class="detail">${e(detailText(c))}</p>
+ <div class="actions">${(c.phones||[]).map(p=>`<a class="btn primary small" href="${tel(p)}">${ICON.phone.replace('<svg','<svg width="16" height="16"')} ${e(p)}</a>`).join('')}${linkList(c.links)}</div>
+ <div class="label">Status</div><div class="chips wrap">${CON_ST.map(s=>`<button type="button" class="chip ${s===st?'on':''}" data-constatus="${e(id)}" data-v="${e(s)}">${e(s)}</button>`).join('')}</div>
+ <label class="field">Notes<textarea data-connote="${e(id)}" rows="4" placeholder="Dates, questions, appointment…">${e(x.notes||'')}</textarea></label>
+ <div class="between"><div class="label">Bids</div><button type="button" class="btn small" data-newbid="${e(id)}">+ Add bid</button></div>
+ ${bs.length?`<div class="card rows" style="box-shadow:inset 0 0 0 1px var(--line)">${bs.map(b=>bidRow(b,true)).join('')}</div>`:'<p class="muted">No bids from this contractor yet.</p>'}`);
+}
+function bidSheet(bidId,contactId){
+ const b=bidId?S.bids.find(x=>x.id===bidId):null;if(bidId&&!b)return;
+ const c=contactId?contacts().find(x=>x.id===contactId):null;
+ const vendor=b?b.vendor:(c?c.name:''),project=b?b.project:(c?guessProject(c):((D.budget||[])[0]||[])[0]),status=b?(b.status||'Received'):'Received';
+ sheetReturn=c?()=>contactSheet(c.id):(b&&b.contactId?()=>contactSheet(b.contactId):null);
+ openSheet(`<form id="bidForm" data-id="${e(b?b.id:'')}" data-contact="${e(b?(b.contactId||''):(contactId||''))}">${head(b?'Edit bid':'New bid')}
+ <label class="field">Contractor<input name="vendor" required value="${e(vendor)}" list="vendorList" autocomplete="off"></label>
+ <datalist id="vendorList">${contacts().map(x=>`<option value="${e(x.name)}">`).join('')}</datalist>
+ <label class="field">Project<select name="project">${(D.budget||[]).map(([id,n])=>`<option value="${e(id)}" ${id===project?'selected':''}>${e(n)}</option>`).join('')}</select></label>
+ <label class="field">Amount ($)<input name="amount" type="number" inputmode="decimal" min="0" step="1" value="${b&&isNum(b.amount)?e(b.amount):''}" placeholder="Leave blank if not a fixed price"></label>
+ <div class="label">Status</div><div class="chips wrap">${BID_ST.map(s=>`<label class="chip"><input type="radio" name="status" value="${e(s)}" ${s===status?'checked':''}>${e(s)}</label>`).join('')}</div>
+ <label class="field">Scope, exclusions, warranty<textarea name="notes" rows="4">${e(b?(b.notes||''):'')}</textarea></label>
+ <button class="btn primary big" type="submit">Save bid</button>
+ ${b?`<button type="button" class="btn danger big" data-delbid="${e(b.id)}">Remove bid</button>`:''}</form>`);
+}
 
-    form.querySelector('button').before(label);
+/* Selections */
+function picksView(){
+ const all=products();
+ return `<div class="pagehead"><h2>Selections</h2><span class="muted">${all.filter(SEL_FILTERS.Done).length} of ${all.length} handled</span></div>
+ <div class="chips">${Object.keys(SEL_FILTERS).map(k=>`<button type="button" class="chip ${ui.selFilter===k?'on':''}" data-selfilter="${e(k)}">${e(k)} <span class="n">${all.filter(SEL_FILTERS[k]).length}</span></button>`).join('')}</div>
+ <input class="search" type="search" data-q="selQ" placeholder="Search items" value="${e(ui.selQ)}" aria-label="Search selections">
+ <div id="list">${pickList()}</div>`;
+}
+function pickList(){
+ const q=ui.selQ.trim().toLowerCase();
+ const items=products().filter(SEL_FILTERS[ui.selFilter]).filter(p=>!q||[p.label,p.group,p.price,p.reason,(S.purchases[p.id]||{}).notes].join(' ').toLowerCase().includes(q));
+ const html=uniq(items.map(p=>p.group||'Other')).map(g=>`<section class="card"><div class="grouptitle">${e(g)}</div><div class="rows">${items.filter(p=>(p.group||'Other')===g).map(pickRow).join('')}</div></section>`).join('');
+ return html||`<p class="empty">${q?'No matching items.':'Nothing in this list.'}</p>`;
+}
+function pickRow(p){
+ const x=S.purchases[p.id]||{};
+ return `<button type="button" class="row" data-pick="${e(p.id)}"><span class="rowmain"><span class="rtext">${e(p.label)}</span><span class="rnote">${isNum(x.actual)?'Paid '+money(x.actual):e(p.price||'TBD')}${p.selection&&p.selection!=='Selected'?' · '+e(p.selection):''}</span></span>${needsInput(p)?'<span class="pill warn">Your input</span>':''}${pill(buyStatus(p))}</button>`;
+}
+function pickSheet(id){
+ const p=products().find(x=>x.id===id);if(!p)return;
+ const x=S.purchases[id]||{},r=S.decisions[id]||{},st=buyStatus(p),custom=S.customProducts.some(c=>c.id===id);
+ openSheet(`${head(p.label,'pickTitle')}<p class="muted">${e(p.group||'')}${p.page?' · Workbook p'+e(p.page):''}${p.selection?' · '+e(p.selection):''}</p>
+ <div class="label">Purchase status</div><div class="chips wrap">${BUY_ST.map(s=>`<button type="button" class="chip ${s===st?'on':''}" data-buystatus="${e(id)}" data-v="${e(s)}">${e(s)}</button>`).join('')}</div>
+ <div class="two"><label class="field">Price / estimate<input data-pickprice="${e(id)}" value="${e(p.price&&p.price!=='TBD'?p.price:'')}" placeholder="TBD" autocomplete="off"></label><label class="field">Actual paid ($)<input type="number" inputmode="decimal" min="0" step="1" data-paid="${e(id)}" value="${isNum(x.actual)?e(x.actual):''}" placeholder="Not paid"></label></div>
+ ${p.ownerQuestion?`<div class="callout"><strong>Question for you</strong><p>${e(p.ownerQuestion)}</p><textarea class="plain" data-answer="${e(id)}" rows="3" placeholder="Your answer">${e(r.input||'')}</textarea></div>`:''}
+ <label class="field">Notes<textarea data-picknote="${e(id)}" rows="3" placeholder="Supplier, order number, delivery date…">${e(x.notes||'')}</textarea></label>
+ ${(p.links||[]).some(l=>safeURL(l.url))?`<div class="actions">${linkList(p.links)}</div>`:''}
+ ${p.reason?`<details class="more"><summary>Why this was picked</summary><p>${e(p.reason)}</p>${p.reasonSource?`<p class="muted">${e(p.reasonSource)}</p>`:''}</details>`:''}
+ ${p.verify?`<details class="more"><summary>Check before buying</summary><p>${e(p.verify)}</p></details>`:''}
+ <details class="more"><summary>Rename or swap this item</summary><label class="field">Item name<input data-picklabel="${e(id)}" value="${e(p.label)}" autocomplete="off"></label><p class="muted">The old name and price are kept in the item's history.</p></details>
+ <button type="button" class="btn danger big" ${custom?`data-delpick="${e(id)}"`:`data-archivepick="${e(id)}"`}>${custom?'Delete item':'Remove from list'}</button>`);
+}
+function addPickSheet(){
+ const gs=uniq([...products().map(p=>p.group),...Object.keys(D.goals||{})]);
+ openSheet(`<form id="addPick">${head('New item')}
+ <label class="field">Item<input name="label" required placeholder="e.g. Kohler K-2215 sink" autocomplete="off"></label>
+ <label class="field">Project<select name="group">${gs.map(g=>`<option>${e(g)}</option>`).join('')}</select></label>
+ <label class="field">Price / estimate<input name="price" placeholder="TBD" autocomplete="off"></label>
+ <label class="field">Product link<input name="url" type="url" placeholder="https://" autocomplete="off"></label>
+ <button class="btn primary big" type="submit">Add item</button></form>`);
+}
+function editPick(id,patch){
+ const hid=uid(),date=new Date().toISOString();
+ act(s=>{
+  const base=[...(D.products||[]),...s.customProducts].find(p=>p.id===id);if(!base)return;
+  const r=rec(s,id),cur={...base,...(r.current||{})};
+  r.current={...(r.current||{}),...patch};
+  if(!r.history.some(h=>h.id===hid))r.history.push({id:hid,date,type:'Edited selection',previous:{label:cur.label,price:cur.price,reason:cur.reason},next:{label:r.current.label??cur.label,price:r.current.price??cur.price},reason:'Edited in Remodel HQ app'});
+ },{rerender:false});
+}
 
-    if (form.nextElementSibling) {
-      form.nextElementSibling.textContent =
-        'Remember your connection on trusted personal devices only.';
-    }
-  }
+/* More */
+function moreView(){
+ return `<div class="pagehead"><h2>More</h2></div>
+ <section class="card pad"><h3>Sync</h3><p class="muted" id="syncDetail">${e(syncDetail())}</p><p class="muted">Edits save on their own within a second. If you and your wife change things at the same time, both sets of changes are kept.</p><div class="actions"><button type="button" class="btn primary" data-act="sync">Sync now</button><button type="button" class="btn" data-act="export">Download backup</button></div></section>
+ <section class="card pad"><h3>Project notes</h3><textarea class="plain" data-ownernotes="1" rows="7" placeholder="Decisions, questions, things for the next site visit…">${e(S.notes)}</textarea></section>
+ <section class="card pad"><h3>Add to Home Screen</h3><p class="muted">In Safari, tap Share, then Add to Home Screen. Open it from there and sign in once with Remember this device on. The home screen app keeps its own sign-in, separate from Safari.</p></section>
+ <button type="button" class="btn danger big" data-act="signout">Sign out of this device</button>`;
+}
 
-  const originalLogin = loginView;
+/* ---------- sheet ---------- */
+function head(title,id){return `<div class="grab"></div><div class="sheethead"><h3${id?` id="${id}"`:''}>${e(title)}</h3><button type="button" class="x" data-close="1" autofocus>Done</button></div>`;}
+function openSheet(html){
+ $('sheetBody').innerHTML=html;$('sheetBody').scrollTop=0;
+ if(!sheet.open){if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');}
+}
+function closeSheet(){sheetReturn=null;if(sheet.open){if(sheet.close)sheet.close();else{sheet.removeAttribute('open');render();}}}
+function backOrClose(){const r=sheetReturn;sheetReturn=null;if(r)r();else closeSheet();}
+sheet.addEventListener('close',()=>{sheetReturn=null;render();});
+sheet.addEventListener('click',ev=>{if(ev.target===sheet)closeSheet();});
+function setChip(btn){btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===btn));}
 
-  loginView = function(...args) {
-    originalLogin(...args);
-    addRememberOption();
-  };
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='syncBtn'||d.act==='sync'){if(!loggedIn)return;clearTimeout(retryTimer);retryDelay=2000;conflictTries=0;if(ops.length||pending)flush();else pull(true);return;}
+ if(!loggedIn)return;
+ if(d.close){closeSheet();return;}
+ if(d.tab){if(tab!==d.tab){tab=d.tab;render();window.scrollTo(0,0);}return;}
+ if(d.seg){ui[d.seg]=d.v;render();return;}
+ if(d.toggle){ui.open[d.toggle]=!ui.open[d.toggle];ui.lastGroup=d.toggle;renderList();return;}
+ if(d.done){toggleDone(d.done,b);return;}
+ if(d.task){taskSheet(d.task);return;}
+ if(d.sheetdone){const id=d.sheetdone,v=!S.done[id];act(s=>{s.done[id]=v;},{rerender:false});taskSheet(id);return;}
+ if(d.deltask){const id=d.deltask;if(confirm('Delete this task?')){act(s=>{s.customTasks=s.customTasks.filter(t=>t.id!==id);delete s.done[id];delete s.taskNotes[id];},{rerender:false});closeSheet();}return;}
+ if(d.congroup){ui.conGroup=d.congroup;render();return;}
+ if(d.contact){contactSheet(d.contact);return;}
+ if(d.constatus){const id=d.constatus,v=d.v;act(s=>{(s.contact[id]=s.contact[id]||{}).status=v;},{rerender:false});setChip(b);return;}
+ if(d.newbid!==undefined){bidSheet(null,d.newbid||null);return;}
+ if(d.bid){bidSheet(d.bid);return;}
+ if(d.delbid){const id=d.delbid;if(confirm('Remove this bid?')){act(s=>{s.bids=s.bids.filter(q=>q.id!==id);},{rerender:false});backOrClose();}return;}
+ if(d.selfilter){ui.selFilter=d.selfilter;render();return;}
+ if(d.pick){pickSheet(d.pick);return;}
+ if(d.buystatus){const id=d.buystatus,v=d.v;act(s=>{(s.purchases[id]=s.purchases[id]||{}).status=v;},{rerender:false});setChip(b);return;}
+ if(d.archivepick){const id=d.archivepick,hid=uid(),date=new Date().toISOString();if(confirm('Remove this item from the list? Its history and payment notes are kept.')){act(s=>{const r=rec(s,id);r.current={...(r.current||{}),selection:'Superseded'};if(!r.history.some(h=>h.id===hid))r.history.push({id:hid,date,type:'Archived',previous:null,next:null,reason:'Removed in Remodel HQ app'});},{rerender:false});closeSheet();}return;}
+ if(d.delpick){const id=d.delpick;if(confirm('Delete this item?')){act(s=>{s.customProducts=s.customProducts.filter(p=>p.id!==id);delete s.purchases[id];delete s.decisions[id];},{rerender:false});closeSheet();}return;}
+ if(b.id==='fab'){if(tab==='tasks')addTaskSheet();else if(tab==='people')bidSheet(null,null);else if(tab==='picks')addPickSheet();return;}
+ if(d.act==='export'){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Remodel_HQ_backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return;}
+ if(d.act==='signout'){signOut();return;}
+});
+document.addEventListener('input',ev=>{
+ if(!loggedIn)return;const t=ev.target,d=t.dataset,v=t.value;
+ if(d.q){ui[d.q]=v;renderList();return;}
+ if(d.tasknote){const id=d.tasknote;act(s=>{s.taskNotes[id]=v;},{rerender:false});return;}
+ if(d.connote){const id=d.connote;act(s=>{(s.contact[id]=s.contact[id]||{}).notes=v;},{rerender:false});return;}
+ if(d.picknote){const id=d.picknote;act(s=>{(s.purchases[id]=s.purchases[id]||{}).notes=v;},{rerender:false});return;}
+ if(d.answer){const id=d.answer,date=new Date().toISOString();act(s=>{const r=rec(s,id);r.input=v;r.inputDate=date;},{rerender:false});return;}
+ if(d.ownernotes){act(s=>{s.notes=v;},{rerender:false});return;}
+});
+document.addEventListener('change',ev=>{
+ if(!loggedIn)return;const t=ev.target,d=t.dataset;
+ if(d.paid){const id=d.paid,val=t.value===''?'':Math.max(0,Number(t.value)||0);act(s=>{(s.purchases[id]=s.purchases[id]||{}).actual=val;},{rerender:false});return;}
+ if(d.pickprice){editPick(d.pickprice,{price:t.value.trim()||'TBD'});return;}
+ if(d.picklabel){const v=t.value.trim();if(!v){t.value=(products().find(p=>p.id===d.picklabel)||{}).label||'';return;}editPick(d.picklabel,{label:v});const h=$('pickTitle');if(h)h.textContent=v;return;}
+});
+document.addEventListener('submit',ev=>{
+ const f=ev.target;
+ if(f.id==='loginForm'){ev.preventDefault();connect(f);return;}
+ if(!loggedIn)return;
+ if(f.id==='addTask'){ev.preventDefault();const fd=new FormData(f),text=String(fd.get('text')||'').trim(),group=String(fd.get('group')||''),id='u'+uid();if(!text)return;
+  act(s=>{if(!s.customTasks.some(t=>t.id===id))s.customTasks.push({id,text,group,page:null,target:''});},{rerender:false});
+  ui.open[group]=true;ui.lastGroup=group;if(ui.taskMode==='Done')ui.taskMode='Open';closeSheet();return;}
+ if(f.id==='bidForm'){ev.preventDefault();const fd=new FormData(f),vendor=String(fd.get('vendor')||'').trim();if(!vendor)return;
+  const match=contacts().find(c=>norm(c.name)===norm(vendor));
+  const amountRaw=String(fd.get('amount')||'').trim();
+  const data={vendor,project:String(fd.get('project')||''),amount:amountRaw===''?'':Math.max(0,Number(amountRaw)||0),status:String(fd.get('status')||'Received'),notes:String(fd.get('notes')||''),contactId:(match&&match.id)||f.dataset.contact||''};
+  const id=f.dataset.id||('q'+uid());
+  act(s=>{const i=s.bids.findIndex(q=>q.id===id);if(i>=0)s.bids[i]={...s.bids[i],...data};else s.bids.push({id,...data});},{rerender:false});
+  backOrClose();return;}
+ if(f.id==='addPick'){ev.preventDefault();const fd=new FormData(f),label=String(fd.get('label')||'').trim();if(!label)return;
+  const url=safeURL(String(fd.get('url')||'').trim()),id='product-'+uid();
+  const item={id,label,price:String(fd.get('price')||'').trim()||'TBD',group:String(fd.get('group')||'General'),page:null,links:url?[{url,label:'Product website'}]:[],reason:'',reasonSource:'Owner entry',verify:'',selection:'Selected',ownerQuestion:''};
+  act(s=>{if(!s.customProducts.some(p=>p.id===id))s.customProducts.push(item);},{rerender:false});
+  ui.selFilter='To order';ui.selQ='';closeSheet();return;}
+});
 
-  const originalConnect = connect;
-
-  connect = async function(form) {
-    const url = form.querySelector('#apiEndpoint').value.trim();
-    const key = form.querySelector('#accessKey').value.trim();
-    const remember = form.querySelector('#rememberDevice')?.checked;
-
-    await originalConnect(form);
-
-    if (loggedIn) {
-      if (remember) {
-        try {
-          localStorage.setItem(
-            storageKey,
-            JSON.stringify({url, key})
-          );
-        } catch (err) {
-          alert('Connected, but browser storage is unavailable.');
-        }
-      } else {
-        forgetDevice();
-      }
-    }
-  };
-
-  const originalSignOut = signOut;
-
-  signOut = function(...args) {
-    originalSignOut(...args);
-    if (!loggedIn) forgetDevice();
-  };
-
-  addRememberOption();
-
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(storageKey) || 'null'
-    );
-
-    if (
-      saved &&
-      isEndpoint(saved.url) &&
-      typeof saved.key === 'string' &&
-      saved.key.length >= 32 &&
-      (!getEndpoint() || getEndpoint() === saved.url)
-    ) {
-      const form = document.getElementById('loginForm');
-
-      form.querySelector('#apiEndpoint').value = saved.url;
-      form.querySelector('#accessKey').value = saved.key;
-      form.querySelector('#rememberDevice').checked = true;
-
-      connect(form);
-    }
-  } catch (err) {}
+/* ---------- start ---------- */
+loginView();
+(function autoSignIn(){
+ let saved=null,raw=null;
+ try{raw=localStorage.getItem(STORE);}catch(err){}
+ if(!raw)return;
+ try{saved=JSON.parse(raw);}catch(err){saved=raw;}
+ if(typeof saved==='string')saved={key:saved};
+ const key=saved&&(saved.key||saved.secret);
+ if(!key)return;
+ const f=$('loginForm');
+ f.querySelector('#accessKey').value=key;
+ const url=saved.url||saved.endpoint;
+ if(url&&!window.REMODEL_API_URL)f.querySelector('#apiEndpoint').value=url;
+ connect(f);
 })();
 </script>
-
 </body>
 </html>
